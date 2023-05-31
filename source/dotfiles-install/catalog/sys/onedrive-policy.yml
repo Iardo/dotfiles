@@ -1,0 +1,13 @@
+# OneDrive sync is blocked for the whole machine, the only part of sys/onedrive that needs administrator rights.
+win:
+  setup:
+    early: true
+    description: blocks its sync with a policy
+    admin: true
+    unless: >-
+      $policy = Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\OneDrive';
+      exit [int]($policy.DisableFileSyncNGSC -ne 1)
+    command: >-
+      $policy = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\OneDrive';
+      if (-not (Test-Path $policy)) { New-Item -Path $policy | Out-Null };
+      Set-ItemProperty $policy DisableFileSyncNGSC 1 -Type DWord

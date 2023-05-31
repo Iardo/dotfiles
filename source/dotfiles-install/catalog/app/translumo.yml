@@ -1,0 +1,13 @@
+win:
+  download:
+    url: https://github.com/ramjke/Translumo/releases/download/v.{version}/Translumo_{version}.zip
+    version: "1.1.0"
+    sha256: e4217a38d68f54f443655db9948f42dde4cbe44bef42122b4108e86c0b61cf5c
+    dest: C:/Program Files/Translumo/{version}
+    writable: ["."]
+    strip: 0
+    unpack: true
+    bin:
+      - Translumo.exe
+    shortcuts:
+      Translumo: Translumo.exe

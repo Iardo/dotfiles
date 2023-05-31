@@ -1,0 +1,10 @@
+win:
+  package:
+    windows:
+      name: WeMod.WeMod
+      listed_as: Wand
+      # WeMod replaces its file before winget knows about it, then the hash does not match.
+      fallback:
+        url: https://api.wemod.com/client/download
+        publisher: WeMod LLC
+        args: [/s]

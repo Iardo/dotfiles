@@ -1,0 +1,5 @@
+Windows Registry Editor Version 5.00
+
+; Chrome ends with its last window, the settings page shows it as managed.
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome]
+"BackgroundModeEnabled"=dword:00000000

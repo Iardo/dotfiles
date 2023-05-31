@@ -1,0 +1,5 @@
+Windows Registry Editor Version 5.00
+
+; GOG Galaxy starts with Windows, the way its own setting does it.
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Run]
+"GogGalaxy"="\"C:\\Program Files\\GOG Galaxy\\GalaxyClient.exe\" /launchViaAutoStart"

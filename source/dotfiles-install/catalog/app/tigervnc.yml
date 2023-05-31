@@ -1,0 +1,9 @@
+# Views the screen of another computer over VNC, only the viewer, without a server.
+gnu:
+  package:
+    fedora: tigervnc
+
+
+win:
+  package:
+    windows: TigerVNC.TigerVNC

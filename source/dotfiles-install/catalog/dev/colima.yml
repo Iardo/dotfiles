@@ -1,0 +1,5 @@
+mac:
+  requires: [dev/docker]
+
+  package:
+    macos: colima

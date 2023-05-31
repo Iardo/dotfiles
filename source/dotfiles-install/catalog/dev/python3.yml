@@ -1,0 +1,19 @@
+gnu:
+  package:
+    fedora: python3-dnf-plugin-versionlock
+
+
+win:
+  package:
+    windows: Python.PythonInstallManager
+
+  # The install manager puts pip, python3 and the versioned names in a folder that it does not add to the PATH.
+  setup:
+    description: adds its scripts folder to the PATH
+    unless: >-
+      $path = [Environment]::GetEnvironmentVariable('Path', 'User');
+      exit [int](($path -split ';') -notcontains "$env:LOCALAPPDATA\Python\bin")
+    command: >-
+      $key = Get-Item HKCU:\Environment;
+      $path = $key.GetValue('Path', '', 'DoNotExpandEnvironmentNames');
+      Set-ItemProperty HKCU:\Environment Path "$($path.TrimEnd(';'));$env:LOCALAPPDATA\Python\bin" -Type ExpandString

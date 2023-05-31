@@ -1,0 +1,8 @@
+gnu:
+  package:
+    fedora: zig
+
+
+win:
+  package:
+    windows: zig.zig

@@ -1,0 +1,13 @@
+# Only for the test host of the emulator, vscode brings more than a hundred extensions.
+config: config/app/vscode
+
+
+win:
+  package:
+    windows: Microsoft.VisualStudioCode
+
+  extensions:
+    - editorconfig.editorconfig
+
+  merges:
+    ~/AppData/Roaming/Code/User/settings.json: [settings.json, settings.win.json]

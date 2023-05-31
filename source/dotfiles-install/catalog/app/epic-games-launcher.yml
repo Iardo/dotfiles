@@ -1,0 +1,9 @@
+win:
+  package:
+    windows: EpicGames.EpicGamesLauncher
+
+  setup:
+    description: starts with Windows
+    unless: >-
+      exit [int](-not (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run').EpicGamesLauncher)
+    command: reg import '{repo}/static/registers/epic-games-launcher-autostart-enable.reg'

@@ -1,0 +1,5 @@
+gnu:
+  requires: [dev/erlang]
+
+  package:
+    fedora: elixir

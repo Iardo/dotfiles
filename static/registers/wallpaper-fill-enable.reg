@@ -1,0 +1,6 @@
+Windows Registry Editor Version 5.00
+
+; The picture fills the screen, cut where its shape differs.
+[HKEY_CURRENT_USER\Control Panel\Desktop]
+"WallpaperStyle"="10"
+"TileWallpaper"="0"

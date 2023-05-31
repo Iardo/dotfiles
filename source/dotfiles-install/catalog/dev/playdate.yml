@@ -1,0 +1,27 @@
+# The winget package installs in Documents, a development tool goes in the toolchain, /D sets the folder.
+win:
+  download:
+    url: https://download.panic.com/playdate_sdk/Windows/PlaydateSDK-{version}.exe
+    version: "3.0.6"
+    sha256: e254eb41a8e0264c274e71007c4e4732870359668b9fb18b44b62763427449f9
+    dest: C:/Toolchain/playdate/{version}/playdate-setup.exe
+    # The installer takes /D last, with backslashes and without quotes.
+    args:
+      - /S
+      - /D=C:\Toolchain\playdate\{version}
+    creates: C:/Toolchain/playdate/{version}/bin/pdc.exe
+
+  # The builds look for the SDK in this variable, the installer records its folder in the registry.
+  setup:
+    description: sets PLAYDATE_SDK_PATH and adds its tools to the PATH
+    unless: >-
+      $sdk = (Get-ItemProperty 'HKCU:\Software\PlaydateSDK').'(default)';
+      exit [int](-not ([Environment]::GetEnvironmentVariable('PLAYDATE_SDK_PATH', 'User') -eq $sdk -and
+      ([Environment]::GetEnvironmentVariable('Path', 'User') -split ';') -contains "$sdk\bin"))
+    command: >-
+      $sdk = (Get-ItemProperty 'HKCU:\Software\PlaydateSDK').'(default)';
+      $old = [Environment]::GetEnvironmentVariable('PLAYDATE_SDK_PATH', 'User');
+      $path = (Get-Item HKCU:\Environment).GetValue('Path', '', 'DoNotExpandEnvironmentNames');
+      $entries = @($path -split ';' | Where-Object { $_ -and $_ -ne "$old\bin" -and $_ -ne "$sdk\bin" }) + "$sdk\bin";
+      Set-ItemProperty HKCU:\Environment Path ($entries -join ';') -Type ExpandString;
+      [Environment]::SetEnvironmentVariable('PLAYDATE_SDK_PATH', $sdk, 'User')

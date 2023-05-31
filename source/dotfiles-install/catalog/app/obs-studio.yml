@@ -1,0 +1,44 @@
+# Records the games and takes their screenshots with Win+Shift+I, into Videos/Captures, with a bell. It opens at login in the tray.
+# The settings are only copied when missing, OBS writes them back and its profile keeps the stream key.
+gnu:
+  package:
+    fedora: obs-studio
+
+  seeds:
+    basic.ini: ~/.config/obs-studio/basic/profiles/Untitled/basic.ini
+    scene.gnu.json: ~/.config/obs-studio/basic/scenes/Untitled.json
+    user.ini: ~/.config/obs-studio/user.ini
+
+  links:
+    bell-1.mp3: ~/.config/obs-studio/scripts/bell-1.mp3
+    screenshot-sound.lua: ~/.config/obs-studio/scripts/screenshot-sound.lua
+
+  # OBS saves nothing into a folder that does not exist.
+  setup:
+    creates: ~/Videos/Captures
+    command: mkdir -p ~/Videos/Captures
+
+
+win:
+  package:
+    windows: OBSProject.OBSStudio
+
+  seeds:
+    basic.ini: ~/AppData/Roaming/obs-studio/basic/profiles/Untitled/basic.ini
+    scene.win.json: ~/AppData/Roaming/obs-studio/basic/scenes/Untitled.json
+    user.ini: ~/AppData/Roaming/obs-studio/user.ini
+
+  links:
+    bell-1.mp3: ~/AppData/Roaming/obs-studio/scripts/bell-1.mp3
+    screenshot-sound.lua: ~/AppData/Roaming/obs-studio/scripts/screenshot-sound.lua
+
+  # It only starts from its own folder, and saves nothing into a folder that does not exist.
+  setup:
+    creates: ~/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup/obs-studio.lnk
+    command: >-
+      New-Item -ItemType Directory -Force "$HOME/Videos/Captures" | Out-Null;
+      $s = (New-Object -ComObject WScript.Shell).CreateShortcut("$env:APPDATA/Microsoft/Windows/Start Menu/Programs/Startup/obs-studio.lnk");
+      $s.TargetPath = "$env:ProgramFiles\obs-studio\bin\64bit\obs64.exe";
+      $s.WorkingDirectory = "$env:ProgramFiles\obs-studio\bin\64bit";
+      $s.Arguments = '--minimize-to-tray';
+      $s.Save()

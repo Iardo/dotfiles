@@ -1,0 +1,8 @@
+gnu:
+  package:
+    fedora: tree-sitter-cli
+
+
+win:
+  package:
+    windows: tree-sitter.tree-sitter-cli

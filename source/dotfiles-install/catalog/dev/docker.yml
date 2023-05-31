@@ -1,0 +1,21 @@
+gnu:
+  package:
+    fedora: [containerd.io, docker-buildx-plugin, docker-ce, docker-ce-cli, docker-compose-plugin]
+
+  repo:
+    fedora: docker-ce
+
+  services:
+    start: [docker.service]
+
+  groups: [docker]
+
+
+# Only the command line tools, on macOS Docker runs inside Colima.
+mac:
+  package:
+    macos: [docker, docker-compose]
+
+  setup:
+    creates: ~/.docker/cli-plugins/docker-compose
+    command: mkdir -p ~/.docker/cli-plugins && ln -sfn /opt/homebrew/opt/docker-compose/bin/docker-compose ~/.docker/cli-plugins/docker-compose

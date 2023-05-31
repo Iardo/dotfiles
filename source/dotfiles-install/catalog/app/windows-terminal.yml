@@ -1,0 +1,31 @@
+# win+` shows and hides the quake window, it opens hidden at login because the key only works while the terminal runs.
+# Quake reload, in the start menu, closes its zellij session and opens a new one.
+# quake-hold starts at login and puts the window back when it is moved or snapped.
+# It also stops the caret from blinking, which Windows Terminal takes from a setting of all of Windows.
+win:
+  requires: [app/zellij]
+
+  package:
+    windows: Microsoft.WindowsTerminal
+
+  links:
+    quake.win.py: ~/.config/quake/quake.py
+    settings.win.json: ~/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json
+
+  setup:
+    creates: ~/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup/quake-hold.lnk
+    command: >-
+      Set-ItemProperty 'HKCU:/Control Panel/Desktop' CursorBlinkRate '-1';
+      New-Item -ItemType Directory -Force "$HOME/quake" | Out-Null;
+      $s = (New-Object -ComObject WScript.Shell).CreateShortcut("$env:APPDATA/Microsoft/Windows/Start Menu/Programs/Startup/quake.lnk");
+      $s.TargetPath = (Get-Command pythonw).Source;
+      $s.Arguments = "`"$HOME/.config/quake/quake.py`" start";
+      $s.Save();
+      $r = (New-Object -ComObject WScript.Shell).CreateShortcut("$env:APPDATA/Microsoft/Windows/Start Menu/Programs/Quake reload.lnk");
+      $r.TargetPath = (Get-Command pythonw).Source;
+      $r.Arguments = "`"$HOME/.config/quake/quake.py`" reload";
+      $r.Save();
+      $h = (New-Object -ComObject WScript.Shell).CreateShortcut("$env:APPDATA/Microsoft/Windows/Start Menu/Programs/Startup/quake-hold.lnk");
+      $h.TargetPath = $r.TargetPath;
+      $h.Arguments = "`"$HOME/.config/quake/quake.py`" hold";
+      $h.Save()

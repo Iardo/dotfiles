@@ -1,0 +1,18 @@
+{
+  "general": {
+    "autoStart": true,
+    "preserveDrawings": true,
+    "whiteboardPreserveDrawings": true,
+    "lineWidths": {
+      "eraser": 251,
+      "highlighter": 251,
+      "stroke": 251,
+      "text": 251
+    }
+  },
+  "shortcuts": {
+    "clearDrawing": "Ctrl+Alt+Shift+F12",
+    "toggleDrawing": "Alt+Shift+`",
+    "togglePenetration": "Ctrl+Shift+X"
+  }
+}

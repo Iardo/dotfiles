@@ -1,0 +1,15 @@
+# Win+<number> goes to a virtual desktop and Win+Shift+<number> moves the window there, like the workspaces of i3.
+# It does not open at login, "Desktops i3 keys" in the start menu turns it on and off.
+# The script loads config/app/desktops/VirtualDesktopAccessor.dll, release 2024-12-16-windows11 of
+# https://github.com/Ciantic/VirtualDesktopAccessor (MIT, see licenses/).
+win:
+  links:
+    desktops.win.py: ~/.config/desktops/desktops.py
+
+  setup:
+    creates: ~/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Desktops i3 keys.lnk
+    command: >-
+      $s = (New-Object -ComObject WScript.Shell).CreateShortcut("$env:APPDATA/Microsoft/Windows/Start Menu/Programs/Desktops i3 keys.lnk");
+      $s.TargetPath = (Get-Command pythonw).Source;
+      $s.Arguments = "`"$HOME/.config/desktops/desktops.py`"";
+      $s.Save()

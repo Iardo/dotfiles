@@ -1,0 +1,10 @@
+set font "Iosevka Custom 7"
+set adjust-open "best-fit"
+set pages-per-row 1
+set scroll-page-aware true
+set smooth-reload true
+set selection-clipboard clipboard
+set statusbar-h-padding 8
+set statusbar-v-padding 4
+set guioptions "sv"
+set page-v-padding 10

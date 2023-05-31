@@ -1,0 +1,3 @@
+gnu:
+  package:
+    fedora: [dnf5, dnf5-plugins]

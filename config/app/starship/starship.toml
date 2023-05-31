@@ -1,0 +1,67 @@
+"$schema" = "https://starship.rs/config-schema.json"
+
+add_newline = false
+command_timeout = 1000
+format = """
+[┌](#FFC107)$username$hostname$line_break\
+[├](#FFC107)${custom.directory}${custom.git}$line_break\
+[└](#FFC107)$time$cmd_duration$status$character"""
+
+[username]
+format = '[\[](#FFC107)[$user](#FFFFFF)[@](#FFFFFF)'
+show_always = true
+
+[hostname]
+format = '[$hostname](#FFFFFF)[\]](#FFC107)'
+ssh_only = false
+
+# The directory and git modules of starship shorten the home to ~, keep \ on Windows and hide git outside a repo.
+[custom.directory]
+when = true
+shell = ["python"]
+command = '''
+import os, sys
+sys.stdout.reconfigure(encoding="utf-8")
+print(os.getcwd().replace("\\", "/"))
+'''
+format = '[\[](#FFC107)[$output](#FFFFFF)[\]](#FFC107)'
+
+[custom.git]
+when = true
+shell = ["python"]
+command = '''
+import subprocess, sys
+sys.stdout.reconfigure(encoding="utf-8")
+
+
+def git(*args):
+    return subprocess.run(["git", *args], capture_output=True, encoding="utf-8").stdout.strip()
+
+
+branch = git("branch", "--show-current") or git("rev-parse", "--short", "HEAD")
+print(f"\ue0a0 {branch}" if branch else "\U000f14cc -")
+'''
+format = '[\[](#FFC107)[$output](#FFFFFF)[\]](#FFC107)'
+
+[time]
+disabled = false
+format = '[\[](#FFC107)[$time](#FFFFFF)[\]](#FFC107)'
+time_format = "%-I:%M:%S %p"
+
+[cmd_duration]
+format = '[\[](#FFC107)[$duration](#FFFFFF)[\]](#FFC107)'
+min_time = 0
+show_milliseconds = true
+
+[status]
+disabled = false
+format = '[\[](#FFC107)$symbol[\]](#FFC107)'
+success_symbol = '[](#2ECC71)'
+symbol = '[](#E91E63)'
+not_executable_symbol = '[](#E91E63)'
+not_found_symbol = '[](#E91E63)'
+sigint_symbol = '[](#E91E63)'
+signal_symbol = '[](#E91E63)'
+
+[character]
+format = '[─❯](#FFC107) '

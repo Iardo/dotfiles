@@ -1,0 +1,10 @@
+# A status bar, no host lists it, zebar is the one in use.
+win:
+  requires: [app/fonts, app/glazewm]
+
+  package:
+    windows: AmN.yasb
+
+  links:
+    config.win.yaml: ~/.config/yasb/config.yaml
+    styles.win.css: ~/.config/yasb/styles.css

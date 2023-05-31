@@ -1,0 +1,6 @@
+gnu:
+  package:
+    fedora: xorg-x11-drv-nvidia
+
+  repo:
+    fedora: [rpmfusion-free, rpmfusion-nonfree]

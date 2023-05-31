@@ -1,0 +1,33 @@
+[Default Applications]
+application/vnd.ms-publisher=org.lite_xl.lite_xl.desktop
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=onlyoffice-desktopeditors.desktop
+text/html=google-chrome.desktop
+x-scheme-handler/about=google-chrome.desktop
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+x-scheme-handler/http=google-chrome.desktop
+x-scheme-handler/https=google-chrome.desktop
+x-scheme-handler/unknown=google-chrome.desktop
+x-scheme-handler/bruno=bruno.desktop
+text/markdown=org.lite_xl.lite_xl.desktop
+application/pdf=org.pwmt.zathura-pdf-mupdf.desktop
+image/avif=mpv.desktop
+image/bmp=mpv.desktop
+image/gif=mpv.desktop
+image/heic=mpv.desktop
+image/heif=mpv.desktop
+image/jpeg=mpv.desktop
+image/jxl=mpv.desktop
+image/png=mpv.desktop
+image/svg+xml=mpv.desktop
+image/tiff=mpv.desktop
+image/vnd.microsoft.icon=mpv.desktop
+image/webp=mpv.desktop
+image/x-tga=mpv.desktop
+
+[Added Associations]
+application/vnd.ms-publisher=org.lite_xl.lite_xl.desktop;
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=onlyoffice-desktopeditors.desktop;
+text/plain=org.lite_xl.lite_xl.desktop;
+application/pdf=onlyoffice-desktopeditors.desktop;org.pwmt.zathura-pdf-mupdf.desktop;
+image/jpeg=mpv.desktop;imv-dir.desktop;imv.desktop;
+text/markdown=org.pwmt.zathura-pdf-mupdf.desktop;org.pwmt.zathura.desktop;org.lite_xl.lite_xl.desktop;

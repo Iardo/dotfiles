@@ -1,0 +1,25 @@
+win:
+  download:
+    url: https://github.com/TabularisDB/tabularis-duckdb-plugin/releases/download/v{version}/duckdb-plugin-win-x64.zip
+    version: "0.4.0"
+    sha256: 1fa66a28b2aa66a2ab0668ef9e6ce0498c70eef7cc99780ad830761f88c9d544
+    dest: C:/Toolchain/tabularis-duckdb/{version}
+    strip: 0
+    unpack: true
+    bin:
+      - tabularis-duckdb-plugin.exe
+
+  # A copy, not a junction, Tabularis skips a linked folder.
+  setup:
+    description: copy the newest DuckDB plugin into the plugins of Tabularis
+    unless: >-
+      $want = Get-ChildItem 'C:/Toolchain/tabularis-duckdb' | ForEach-Object { [version]$_.Name } | Sort-Object | Select-Object -Last 1;
+      $plugin = "$env:APPDATA/tabularis/plugins/drivers/duckdb";
+      if (-not $want -or -not (Test-Path "$plugin/.tabularium") -or (Get-Item $plugin).LinkType) { exit 1 }
+      exit [int]([version](Get-Content -Raw "$plugin/.tabularium" | ConvertFrom-Json).version -lt $want)
+    command: >-
+      $want = (Get-ChildItem 'C:/Toolchain/tabularis-duckdb' | Sort-Object { [version]$_.Name } | Select-Object -Last 1).FullName;
+      $plugin = "$env:APPDATA/tabularis/plugins/drivers/duckdb";
+      if (Test-Path $plugin) { if ((Get-Item $plugin).LinkType) { (Get-Item $plugin).Delete() } else { Remove-Item -Recurse -Force $plugin } }
+      New-Item -ItemType Directory -Force (Split-Path $plugin) | Out-Null;
+      Copy-Item -Recurse $want $plugin

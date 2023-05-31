@@ -1,0 +1,8 @@
+gnu:
+  package:
+    fedora: lazygit
+
+
+win:
+  package:
+    windows: JesseDuffield.lazygit

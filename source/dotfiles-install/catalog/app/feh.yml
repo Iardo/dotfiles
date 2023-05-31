@@ -1,0 +1,9 @@
+
+config: static/background
+
+gnu:
+  package:
+    fedora: feh
+
+  links:
+    "*": ~/.local/share/backgrounds

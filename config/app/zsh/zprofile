@@ -1,0 +1,17 @@
+#!/bin/zsh
+
+# PATH
+# --------------------
+# prepend ~/.local/bin and ~/bin to $PATH unless it is already there
+if ! [[ "$PATH" =~ "$HOME/bin" ]]; then
+  PATH="$HOME/bin:$PATH"
+fi
+if ! [[ "$PATH" =~ "$HOME/.local/bin:" ]]; then
+  PATH="$HOME/.local/bin:$PATH"
+fi
+export PATH
+
+# SSH
+# --------------------
+# here too for the graphical session, so the apps it opens find the agent
+if [ -z "$SSH_AUTH_SOCK" ] && [ -S "/run/user/$UID/gcr/ssh" ]; then export SSH_AUTH_SOCK="/run/user/$UID/gcr/ssh"; fi

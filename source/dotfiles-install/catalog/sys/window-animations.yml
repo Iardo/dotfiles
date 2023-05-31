@@ -1,0 +1,8 @@
+# No animation when a window is minimized or restored, a game coming back from minimized flickers less.
+# Windows reads it at sign in.
+win:
+  setup:
+    description: turns off the animation of minimizing and restoring
+    unless: >-
+      exit [int]((Get-ItemProperty 'HKCU:\Control Panel\Desktop\WindowMetrics').MinAnimate -ne '0')
+    command: reg import '{repo}/static/registers/window-minimize-animation-disable.reg'

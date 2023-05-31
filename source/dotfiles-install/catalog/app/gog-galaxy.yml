@@ -1,0 +1,9 @@
+win:
+  package:
+    windows: GOG.Galaxy
+
+  setup:
+    description: starts with Windows
+    unless: >-
+      exit [int](-not (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run').GogGalaxy)
+    command: reg import '{repo}/static/registers/gog-galaxy-autostart-enable.reg'

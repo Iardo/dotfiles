@@ -1,0 +1,18 @@
+win:
+  package:
+    windows: Microsoft.VisualStudio.Community.Insiders
+
+  # The install comes without a compiler, node-gyp needs one to build the native modules of npm.
+  setup:
+    description: adds its C++ tools, several GB
+    admin: true
+    unless: >-
+      $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe";
+      $found = & $vswhere -prerelease -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath;
+      exit [int](-not $found)
+    command: >-
+      $folder = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer";
+      $path = & "$folder\vswhere.exe" -prerelease -products * -latest -property installationPath;
+      $p = Start-Process "$folder\setup.exe" -Wait -PassThru -ArgumentList "modify --installPath `"$path`"
+      --add Microsoft.VisualStudio.Workload.NativeDesktop --includeRecommended --passive --norestart";
+      if ($p.ExitCode -notin 0, 3010) { exit $p.ExitCode }

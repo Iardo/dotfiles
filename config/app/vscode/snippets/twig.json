@@ -1,0 +1,18 @@
+{
+    "Devel Breakpoint": {
+		"prefix": "devel",
+		"body": [
+			"{{ devel_breakpoint() }}",
+			"$1"
+		],
+		"description": "Add a breakpoint on a Twig template"
+	},
+    "Xdebug Breakpoint": {
+		"prefix": "xdebug",
+		"body": [
+			"xdebug_break();",
+			"$1"
+		],
+		"description": "Add a breakpoint on a PHP file"
+	},
+}

@@ -1,0 +1,10 @@
+gnu:
+  download:
+    url: https://github.com/FreeCAD/FreeCAD/releases/download/{version}/FreeCAD_{version}-Linux-x86_64.AppImage
+    version: "26.3"
+    dest: ~/.local/bin/freecad
+
+
+win:
+  package:
+    windows: FreeCAD.FreeCAD

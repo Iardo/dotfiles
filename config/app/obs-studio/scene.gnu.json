@@ -1,0 +1,58 @@
+{
+  "name": "Untitled",
+  "current_scene": "Scene",
+  "current_program_scene": "Scene",
+  "scene_order": [
+    {
+      "name": "Scene"
+    }
+  ],
+  "DesktopAudioDevice1": {
+    "name": "Desktop Audio",
+    "id": "pulse_output_capture",
+    "settings": {
+      "device_id": "default"
+    }
+  },
+  "modules": {
+    "scripts-tool": [
+      {
+        "path": "@HOME@/.config/obs-studio/scripts/screenshot-sound.lua",
+        "settings": {}
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Scene",
+      "id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "items": [
+          {
+            "name": "Screen",
+            "id": 1,
+            "visible": true,
+            "align": 5,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_type": 2,
+            "bounds": {
+              "x": 3840,
+              "y": 2160
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Screen",
+      "id": "xshm_input_v2",
+      "settings": {
+        "screen": 0
+      }
+    }
+  ]
+}

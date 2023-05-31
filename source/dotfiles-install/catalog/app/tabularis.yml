@@ -1,0 +1,6 @@
+# Data files like NDJSON or CSV open as tables with the DuckDB plugin.
+win:
+  requires: [app/tabularis-duckdb]
+
+  package:
+    windows: Debba.Tabularis

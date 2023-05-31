@@ -1,0 +1,14 @@
+win:
+  download:
+    url: https://github.com/dege-diosg/dgVoodoo2/releases/download/v{version}/dgVoodoo2_87_8.zip
+    version: "2.87.8"
+    sha256: 8f711a0cadd8d9b74a5092c2cc2805a07c5ace9940d5acd5e2eaf8007c979b9f
+    dest: C:/Program Files/DgVoodoo2/{version}
+    # Its control panel saves dgVoodoo.conf beside itself. A game gets a copy of the DLLs in its own folder.
+    writable: ["."]
+    strip: 0
+    unpack: true
+    bin:
+      - dgVoodooCpl.exe
+    shortcuts:
+      dgVoodoo2: dgVoodooCpl.exe

@@ -1,0 +1,10 @@
+# Windows first in the GRUB menu and by default, without a second entry at the end.
+gnu:
+  setup:
+    description: makes Windows the default entry of GRUB
+    unless: grep -qx 'GRUB_DEFAULT=0' /etc/default/grub
+    command: >-
+      sudo sh -c "install -m 755 /etc/grub.d/30_os-prober /etc/grub.d/05_os-prober &&
+      chmod -x /etc/grub.d/30_os-prober &&
+      sed -i 's/^GRUB_DEFAULT=.*/GRUB_DEFAULT=0/' /etc/default/grub &&
+      grub2-mkconfig -o /boot/grub2/grub.cfg"

@@ -1,0 +1,14 @@
+gnu:
+  package:
+    fedora: claude-code
+
+  repo:
+    fedora: claude-code
+
+
+# The native installer leaves it in ~/.local/bin, winget does not list that one.
+win:
+  package:
+    windows:
+      - name: Anthropic.ClaudeCode
+        creates: ~/.local/bin/claude.exe

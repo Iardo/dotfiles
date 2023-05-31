@@ -1,0 +1,9 @@
+# include folders:
+# ignored folders:
+__pycache__
+
+# --------------------
+# include files:
+!.gitkeep
+
+# ignored files:

@@ -1,0 +1,30 @@
+[user]
+	name   = Iván Ramos
+	email  = iardoru@gmail.com
+[core]
+	editor = "nvim"
+	# Windows only, plugins of nvim have paths longer than 260 characters.
+	longpaths = true
+	excludesfile = ~/.gitignore_global
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+[merge]
+	conflictstyle = zdiff3
+[alias]
+	lg1 = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%C(bold yellow)%d%C(reset)' --all
+	lg2 = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(bold yellow)%d%C(reset)%n''          %C(white)%s%C(reset) %C(dim white)- %an%C(reset)' --all
+	lg = !"git lg1"
+[includeIf "gitdir:~/works/rootstack/"]
+	path = ~/.gitconfig_rootstack
+[includeIf "gitdir:~/works/idiap/"]
+	path = ~/.gitconfig_iarz
+[includeIf "gitdir:~/works/iarz/"]
+	path = ~/.gitconfig_iarz
+[safe]
+	directory = /etc/srv-kube
+# What belongs to one machine only, git skips the file when it is missing.
+[include]
+	path = ~/.gitconfig_local

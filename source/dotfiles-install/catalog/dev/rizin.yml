@@ -1,0 +1,8 @@
+gnu:
+  package:
+    fedora: rizin
+
+
+win:
+  package:
+    windows: Rizin.Rizin

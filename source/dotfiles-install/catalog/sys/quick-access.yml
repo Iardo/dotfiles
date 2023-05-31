@@ -1,0 +1,8 @@
+# The order of the folders pinned to the side bar of the Explorer.
+win:
+  requires: [dev/python3]
+
+  setup:
+    description: pins the folders of Quick Access
+    unless: python '{repo}/static/scripts/windows-quick-access.py' plan
+    command: python '{repo}/static/scripts/windows-quick-access.py' apply

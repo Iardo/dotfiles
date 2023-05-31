@@ -1,0 +1,17 @@
+gnu:
+  package:
+    fedora: steam
+
+  repo:
+    fedora: [rpmfusion-free, rpmfusion-nonfree]
+
+
+win:
+  package:
+    windows: Valve.Steam
+
+  setup:
+    description: starts with Windows
+    unless: >-
+      exit [int](-not (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run').Steam)
+    command: reg import '{repo}/static/registers/steam-autostart-enable.reg'

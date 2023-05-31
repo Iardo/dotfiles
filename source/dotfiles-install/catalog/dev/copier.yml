@@ -1,0 +1,12 @@
+gnu:
+  source:
+    git: https://github.com/copier-org/copier.git
+    version: v9.19.1
+    prefix: ~/.local/copier/{version}
+    creates: bin/copier
+    bin: [bin/copier]
+    depends:
+      fedora: [git, python3]
+    install:
+      - python3 -m venv {prefix}
+      - 'SETUPTOOLS_SCM_PRETEND_VERSION={version} {prefix}/bin/pip install --quiet .'

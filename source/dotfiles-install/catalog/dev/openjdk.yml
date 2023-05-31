@@ -1,0 +1,8 @@
+gnu:
+  package:
+    fedora: java-latest-openjdk
+
+
+win:
+  package:
+    windows: EclipseAdoptium.Temurin.21.JDK

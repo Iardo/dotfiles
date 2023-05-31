@@ -1,0 +1,20 @@
+# Uninstalls the Teams that comes with Windows and its add-in of Outlook, for every user, and keeps it out:
+# a removed provisioned package does not come back with the updates, and the policy stops Office from adding it.
+# static/registers/teams-install-enable.reg allows it again.
+win:
+  setup:
+    description: is uninstalled and does not come back
+    unless: >-
+      if (Get-AppxPackage -Name MSTeams) { exit 1 };
+      if ((Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\office\16.0\common\officeupdate' -ErrorAction SilentlyContinue).preventteamsinstall -ne 1) { exit 1 };
+      if (Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*' | Where-Object DisplayName -like 'Microsoft Teams*') { exit 1 }
+    admin: true
+    command: >-
+      reg import '{repo}/static/registers/teams-install-disable.reg';
+      Get-Process -Name ms-teams -ErrorAction SilentlyContinue | Stop-Process -Force;
+      Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq 'MSTeams' | Remove-AppxProvisionedPackage -Online -AllUsers | Out-Null;
+      Get-AppxPackage -AllUsers -Name MSTeams | Remove-AppxPackage -AllUsers;
+      Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*' |
+      Where-Object DisplayName -like 'Microsoft Teams*' | ForEach-Object {
+      $p = Start-Process msiexec -ArgumentList '/x', $_.PSChildName, '/qn', '/norestart' -Wait -PassThru;
+      if ($p.ExitCode -notin 0, 3010) { exit $p.ExitCode } }

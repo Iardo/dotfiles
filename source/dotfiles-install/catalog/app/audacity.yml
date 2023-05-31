@@ -1,0 +1,11 @@
+win:
+  package:
+    windows: Audacity.Audacity
+  links:
+    Classic.mws: ~/AppData/Local/audacity/Audacity4/workspaces/Classic.mws
+    Modern.mws: ~/AppData/Local/audacity/Audacity4/workspaces/Modern.mws
+    shortcuts.xml: ~/AppData/Local/audacity/Audacity4/shortcuts.xml
+
+  # Audacity keeps identifiers and recent projects in this file, so it is copied and not linked.
+  seeds:
+    Audacity4.ini: ~/AppData/Roaming/audacity/Audacity4.ini

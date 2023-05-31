@@ -1,0 +1,22 @@
+# One case of each kind of thing the installer does on Windows, tried in a virtual machine, so the run stays short.
+machine_label: test-windows
+machine_name: test-windows
+platform: win
+distribution: windows
+
+apps:
+  - flameshot
+  - fonts
+  - powershell
+  - ssh-agent
+  - vscode-test
+
+dev:
+  - nodejs
+
+sys:
+  - onedrive
+  - telnet
+
+npm:
+  - serve

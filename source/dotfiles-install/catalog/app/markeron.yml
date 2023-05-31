@@ -1,0 +1,21 @@
+# Draws over the screen, there is no Linux version. Not from the Microsoft Store, that one hides its settings.
+win:
+  requires: [dev/python3]
+
+  download:
+    url: https://github.com/ifer47/markeron/releases/download/v{version}/MarkerOn_{version}_x64-setup.exe
+    version: "2.63.0"
+    sha256: b4d25f9b00208561e59de5ca26c585f9a4bb0bba243a2957140b59b7445b0ee0
+    dest: C:/Toolchain/markeron/{version}/markeron-setup.exe
+    args:
+      - /S
+    version_command:
+      - powershell
+      - -NoProfile
+      - -Command
+      - (Get-Item "$env:LOCALAPPDATA/MarkerOn/markeron.exe" -ErrorAction Stop).VersionInfo.ProductVersion
+
+  setup:
+    description: takes the shortcuts and sizes of the repository and opens it, it is closed for it
+    unless: python '{repo}/static/scripts/windows-markeron.py' plan
+    command: python '{repo}/static/scripts/windows-markeron.py' apply

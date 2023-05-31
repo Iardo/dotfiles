@@ -1,0 +1,11 @@
+# Clones the repositories of the GitHub account in ~/works/iardo/software/gitrepo, and the forks in
+# ~/works/iardo/software/gitfork, what is there is not touched.
+# The private ones are listed only signed in with `gh auth login`, done by hand once per machine.
+# It needs the keys and the config of ssh in ~/.ssh, placed by hand, without them it fails and says so.
+requires: [app/git, app/github-cli, app/ssh-agent, dev/python3]
+
+win:
+  setup:
+    description: clones the GitHub repositories that are missing
+    unless: python '{repo}/static/scripts/github-clone.py' plan
+    command: python '{repo}/static/scripts/github-clone.py' apply

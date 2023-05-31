@@ -1,0 +1,5 @@
+win:
+  package:
+    windows:
+      name: RARLab.WinRAR
+      listed_as: WinRAR

@@ -1,0 +1,10 @@
+# GitHub from the terminal. Sign in once per machine with `gh auth login`, `dev/github-repos` needs it to list
+# the private repositories.
+gnu:
+  package:
+    fedora: gh
+
+
+win:
+  package:
+    windows: GitHub.cli

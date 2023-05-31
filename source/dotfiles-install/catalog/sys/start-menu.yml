@@ -1,0 +1,10 @@
+# Every program at the top level of the start menu, without the links that are not programs, its pins and all apps as a list.
+# It runs again when something new appears, what it takes out goes to a backup folder.
+win:
+  requires: [dev/python3]
+
+  setup:
+    description: sorts its shortcuts, pins its apps and lists them
+    unless: python '{repo}/static/scripts/windows-start-menu.py' plan
+    admin: true
+    command: python '{repo}/static/scripts/windows-start-menu.py' apply

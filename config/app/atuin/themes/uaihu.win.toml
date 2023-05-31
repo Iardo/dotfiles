@@ -1,0 +1,22 @@
+# The white, yellow and gray of the uaihu theme of Neovim.
+# Atuin paints the selected row and the failed commands with AlertError.
+# A fixed red, the bold of the selected row would otherwise look brighter.
+[theme]
+name = "uaihu"
+
+[colors]
+AlertError = "#F14C4C"
+AlertInfo = "#8C8C8C"
+AlertWarn = "#FFC107"
+Annotation = "#8C8C8C"
+Base = "#FCFCFC"
+Guidance = "#8C8C8C"
+Important = "#FFC107"
+Muted = "#8C8C8C"
+SyntaxCommand = "#FFC107"
+SyntaxComment = "#8C8C8C"
+SyntaxFlag = "#FCFCFC"
+SyntaxOperator = "#FCFCFC"
+SyntaxString = "#FCFCFC"
+SyntaxVariable = "#FCFCFC"
+Title = "#FFC107"

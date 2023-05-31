@@ -1,0 +1,9 @@
+# The lock screen with the wallpaper and the sign in, without widgets, Spotlight, notifications nor camera.
+win:
+  requires: [dev/python3]
+
+  setup:
+    description: leaves only its image and the sign in
+    unless: python '{repo}/static/scripts/windows-lock-screen.py' plan
+    admin: true
+    command: python '{repo}/static/scripts/windows-lock-screen.py' apply

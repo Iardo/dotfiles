@@ -1,0 +1,139 @@
+gnu:
+  package:
+    fedora: code
+
+  repo:
+    fedora: vscode
+
+  links:
+    keybindings.json: ~/.config/Code/User/keybindings.json
+    snippets: ~/.config/Code/User/snippets
+    tasks.json: ~/.config/Code/User/tasks.json
+
+  merges:
+    ~/.config/Code/User/settings.json: [settings.json, settings.gnu.json]
+
+
+win:
+  package:
+    windows: Microsoft.VisualStudioCode
+
+  # Every extension in use, the theme is built in its own repository, dev/github-repos clones it.
+  # cpptools stays on the version it was pinned to.
+  extensions:
+    - 13xforever.language-x86-64-assembly
+    - aesl.odin
+    - albymor.increment-selection
+    - alexandernanberg.horizon-theme-vscode
+    - alexcvzz.vscode-sqlite
+    - anthropic.claude-code
+    - arturodent.custom-language-syntax
+    - bashmish.es6-string-css
+    - bbenoist.nix
+    - belfz.search-crates-io
+    - bierner.lit-html
+    - bierner.markdown-preview-github-styles
+    - bmewburn.vscode-intelephense-client
+    - bradlc.vscode-tailwindcss
+    - brettm12345.nixfmt-vscode
+    - chouzz.vscode-better-align
+    - christian-kohler.npm-intellisense
+    - christian-kohler.path-intellisense
+    - circledev.glsl-canvas
+    - coolspy3.coolspy3-asm-formatter
+    - danielgavin.ols
+    - danielpinto8zz6.c-cpp-compile-run
+    - davidwang.ini-for-vscode
+    - dbaeumer.vscode-eslint
+    - denoland.vscode-deno
+    - dfranx.shadered
+    - docker.docker
+    - dotjoshjohnson.xml
+    - eamodio.gitlens
+    - editorconfig.editorconfig
+    - enkeldigital.relative-goto
+    - esafirm.kotlin-formatter
+    - esbenp.prettier-vscode
+    - fabiospampinato.vscode-statusbar-debugger
+    - formulahendry.vscode-mysql
+    - foxundermoon.shell-format
+    - geequlim.godot-tools
+    - github.vscode-pull-request-github
+    - gruntfuggly.align-mode
+    - hbenl.vscode-test-explorer
+    - humao.rest-client
+    - jakebecker.elixir-ls
+    - jock.svg
+    - kumar-harsh.graphql-for-vscode
+    - lkrms.inifmt
+    - lucianirsigler.nasm
+    - mateuszmigas.webgl-shader-viewer
+    - mblode.twig-language-2
+    - midouest.playdate-debug
+    - mikestead.dotenv
+    - mkxml.vscode-filesize
+    - ms-azuretools.vscode-containers
+    - ms-azuretools.vscode-docker
+    - ms-python.debugpy
+    - ms-python.python
+    - ms-python.vscode-pylance
+    - ms-python.vscode-python-envs
+    - ms-vscode-remote.remote-containers
+    - ms-vscode-remote.remote-ssh
+    - ms-vscode-remote.remote-ssh-edit
+    - ms-vscode-remote.remote-wsl
+    - ms-vscode-remote.vscode-remote-extensionpack
+    - ms-vscode.cmake-tools
+    - ms-vscode.cpp-devtools
+    - ms-vscode.cpptools@1.26.3
+    - ms-vscode.live-server
+    - ms-vscode.makefile-tools
+    - ms-vscode.remote-explorer
+    - ms-vscode.remote-server
+    - ms-vscode.test-adapter-converter
+    - ms-vsliveshare.vsliveshare
+    - myriad-dreamin.tinymist
+    - naumovs.color-highlight
+    - orta.playdate
+    - paulmolluzzo.convert-css-in-js
+    - qingpeng.common-lisp
+    - raczzalan.webgl-glsl-editor
+    - rebornix.toggle
+    - redhat.vscode-yaml
+    - ritwickdey.liveserver
+    - runem.lit-plugin
+    - rust-lang.rust-analyzer
+    - saratravi.elixir-formatter
+    - shopify.theme-check-vscode
+    - slevesque.shader
+    - statiolake.vscode-rustfmt
+    - stylelint.vscode-stylelint
+    - subframe7536.custom-ui-style
+    - sumneko.lua
+    - swellaby.vscode-rust-test-adapter
+    - tamasfe.even-better-toml
+    - twxs.cmake
+    - unifiedjs.vscode-mdx
+    - uyiosa-enabulele.reopenclosedtab
+    - vscode-icons-team.vscode-icons
+    - wayou.file-icons-mac
+    - wayou.vscode-icons-mac
+    - wayou.vscode-todo-highlight
+    - webfreak.debug
+    - wmaurer.vscode-jumpy
+    - xadillax.viml
+    - xdebug.php-debug
+    - xyc.vscode-mdx-preview
+    - yatki.vscode-surround
+    - yzhang.markdown-all-in-one
+    - zamerick.vscode-caddyfile-syntax
+    - ziglang.vscode-zig
+    - ~/works/iardo/software/gitrepo/uaihu-colorscheme/build/uaihu-vscode.vsix
+
+  links:
+    keybindings.json: ~/AppData/Roaming/Code/User/keybindings.json
+    snippets: ~/AppData/Roaming/Code/User/snippets
+    tasks.json: ~/AppData/Roaming/Code/User/tasks.json
+
+  merges:
+    ~/AppData/Roaming/Code/User/settings.json: [settings.json, settings.win.json]

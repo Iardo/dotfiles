@@ -1,0 +1,5 @@
+gnu:
+  package:
+    fedora:
+      name: dbflux
+      url: https://github.com/0xErwin1/dbflux/releases/download/v0.12.1/dbflux-0.12.1-1.x86_64.rpm

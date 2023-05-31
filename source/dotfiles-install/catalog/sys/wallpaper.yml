@@ -1,0 +1,8 @@
+# The wallpaper is a picture of static/background.
+win:
+  requires: [dev/python3]
+
+  setup:
+    description: is the picture of the repository
+    unless: python '{repo}/static/scripts/windows-wallpaper.py' plan
+    command: python '{repo}/static/scripts/windows-wallpaper.py' apply

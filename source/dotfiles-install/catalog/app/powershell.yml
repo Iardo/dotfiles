@@ -1,0 +1,12 @@
+win:
+  requires: [app/fzf, app/ohmyposh]
+
+  package:
+    windows: Microsoft.PowerShell
+
+  modules:
+    PSFzf: 2.7.12
+    posh-git: 1.1.0
+
+  links:
+    Microsoft.PowerShell_profile.ps1: ~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1

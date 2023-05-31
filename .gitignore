@@ -1,0 +1,29 @@
+# include folders:
+# ignored folders:
+__pycache__/
+.claude
+.roo
+.vs
+temps/*
+
+# --------------------
+# include files:
+!.gitkeep
+
+# ignored files:
+/config/app/zebar/bar.win/desktop.txt
+!.env.example
+.cache/
+.ds_store
+.env
+.env.*
+.uuid
+*.key
+*.keystore
+*.p12
+*.pem
+/.llms/env.md
+/.llms/mem.md
+/CLAUDE.md
+id_ed25519*
+id_rsa*

@@ -1,0 +1,23 @@
+gnu:
+  requires: [dev/openjdk, dev/unzip]
+
+  download:
+    url: https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_{version}_build/ghidra_{version}_PUBLIC_20261016.zip
+    version: "12.2"
+    dest: ~/.local/ghidra/{version}
+    unpack: true
+    bin: [ghidraRun]
+
+
+win:
+  requires: [dev/openjdk]
+
+  download:
+    url: https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_{version}_build/ghidra_{version}_PUBLIC_20261016.zip
+    version: "12.2"
+    sha256: 2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67
+    dest: C:/Toolchain/ghidra/{version}
+    unpack: true
+    bin: [ghidraRun.bat]
+    shortcuts:
+      Ghidra: ghidraRun.bat

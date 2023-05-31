@@ -1,0 +1,18 @@
+# The continuous release replaces its files on every build, a 404 means the version and sha256 need updating.
+win:
+  download:
+    url: https://github.com/mmatyas/pegasus-frontend/releases/download/continuous/pegasus-fe_{version}_win-mingw-static.zip
+    version: "alpha16-113-g3702598"
+    sha256: af9c9bf01c05551b84f19bfb79f70744d5aa26c0e1a7718c886321bc8a015839
+    dest: C:/Program Files/Pegasus/{version}
+    strip: 0
+    unpack: true
+    bin:
+      - pegasus-fe.exe
+  # Pegasus runs from cfg-pegasusfe, which has its configuration, and that repo writes the shortcuts.
+  setup:
+    description: copy Pegasus to cfg-pegasusfe and write its shortcuts, when that repo is cloned
+    unless: >-
+      $run = '{repo}/../cfg-pegasusfe/run.py';
+      if (Test-Path $run) { python $run pegasus --check; exit $LASTEXITCODE }
+    command: python '{repo}/../cfg-pegasusfe/run.py' pegasus

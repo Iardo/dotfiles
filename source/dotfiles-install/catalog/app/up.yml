@@ -1,0 +1,5 @@
+gnu:
+  download:
+    url: https://github.com/akavel/up/releases/download/{version}/up
+    version: "v0.4"
+    dest: ~/.local/bin/up

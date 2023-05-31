@@ -1,0 +1,11 @@
+# Draws over the screen, i3 starts it and binds its keys.
+gnu:
+  package:
+    fedora: gromit-mpx
+
+  links:
+    gromit-mpx.cfg: ~/.config/gromit-mpx.cfg
+
+  # It replaces the file when it saves it, a link would not last.
+  seeds:
+    gromit-mpx.ini: ~/.config/gromit-mpx.ini

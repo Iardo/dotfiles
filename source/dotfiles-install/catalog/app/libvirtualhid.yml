@@ -1,0 +1,10 @@
+win:
+  download:
+    url: https://github.com/LizardByte/libvirtualhid/releases/download/v{version}/libvirtualhid-Windows-AMD64-driver-installer.msi
+    version: "2026.914.1218.10"
+    sha256: bc31539a41f71939c13decb171ccbd4306fae1fed63273434a4f5ceccaf3e71c
+    dest: C:/Toolchain/libvirtualhid/{version}/libvirtualhid.msi
+    args:
+      - /qn
+      - /norestart
+    creates: C:/Program Files/libvirtualhid/services/windows/libvirtualhid_broker.exe

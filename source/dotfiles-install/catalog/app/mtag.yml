@@ -1,0 +1,6 @@
+win:
+  download:
+    url: https://github.com/tommyo123/mtag/releases/download/v{version}/mtag-v{version}-windows-amd64.exe
+    version: "1.0.2"
+    sha256: 33a0ff2df94be092f7e1e5b2e9aa0a21d605f5c03419c2ad8fa52cc3f3a07f5b
+    dest: C:/Toolchain/mtag/{version}/mtag.exe

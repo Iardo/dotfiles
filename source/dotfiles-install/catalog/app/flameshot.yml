@@ -1,0 +1,26 @@
+gnu:
+  package:
+    fedora: flameshot
+
+  seeds:
+    flameshot.ini: ~/.config/flameshot/flameshot.ini
+
+
+win:
+  package:
+    windows: Flameshot.Flameshot
+
+  seeds:
+    flameshot.win.ini: ~/AppData/Roaming/flameshot/flameshot.ini
+
+  # It opens at login, and komorebi.win.ahk gives it Win+Shift+S while it runs.
+  # Print Screen is taken from the Snipping Tool, Flameshot needs it.
+  setup:
+    description: open Flameshot at login and give it Print Screen
+    unless: >-
+      $run = (Get-ItemProperty 'HKCU:/Software/Microsoft/Windows/CurrentVersion/Run').Flameshot;
+      $snipping = (Get-ItemProperty 'HKCU:/Control Panel/Keyboard').PrintScreenKeyForSnippingEnabled;
+      exit [int](-not ($run -and $snipping -eq 0))
+    command: >-
+      Set-ItemProperty 'HKCU:/Software/Microsoft/Windows/CurrentVersion/Run' Flameshot "$env:ProgramFiles\Flameshot\bin\flameshot.exe";
+      Set-ItemProperty 'HKCU:/Control Panel/Keyboard' PrintScreenKeyForSnippingEnabled 0 -Type DWord

@@ -1,0 +1,102 @@
+@import url("platform:/plugin/org.eclipse.ui.themes/css/e4-dark_linux.css");
+
+/* Palette: bg #000000, card #16161C, border #2E303E, divider #6C6F93, fg #FCFCFC, accent #2A3EB1 */
+
+CTabFolder Canvas,
+.MPartStack.active CTabFolder Canvas {
+	background-color: #000000;
+	color: #FCFCFC;
+}
+
+.MPart,
+.MPart Composite,
+.MPart Composite > *,
+.MPart Composite > * > *,
+.MPart Label,
+.MPart ScrolledForm,
+.MPart Form,
+.MPart Section,
+.MPart FormText,
+.MPart Link,
+.MPart Sash,
+.MPart Button,
+.MPart Group,
+.MPart SashForm,
+.MPart Tree,
+.MPart FilteredTree,
+.MPart PageSiteComposite,
+.MPart FigureCanvas,
+.MPart ScrolledComposite,
+.MPart Table,
+.MPart Browser,
+.MPart ViewForm,
+.MPart ViewForm > CLabel,
+.MPart PageBook > Label,
+.MPart PageBook > SashForm,
+.MPart Section Tree,
+.MPart Section > Label {
+	background-color: #000000;
+	color: #FCFCFC;
+}
+
+.MPart CCombo,
+.MPart Spinner,
+.MPart Composite > StyledText,
+.MPart PageBook > SashForm Label,
+.MPart SashForm > Text[style~='SWT.BORDER'] {
+	background-color: #16161C;
+	color: #FCFCFC;
+}
+
+Form,
+FormHeading,
+ViewerPane,
+DrillDownComposite,
+GradientCanvas,
+GradientCanvas > Label,
+CatalogSwitcher,
+CategoryItem,
+WebSite {
+	background-color: #000000;
+	color: #FCFCFC;
+}
+
+CTabItem,
+CTabItem CLabel,
+CTabFolder > Composite#ToolbarComposite,
+.MPartStack.active > CTabItem,
+.MPartStack.active > CTabItem CLabel {
+	background-color: #000000;
+}
+
+#org-eclipse-ui-editorss CTabFolder,
+#org-eclipse-ui-editorss CTabFolder.active {
+	swt-selected-tab-fill: #16161C;
+	swt-selected-tab-highlight: #2A3EB1;
+	swt-unselected-hot-tab-color-background: #16161C;
+}
+
+#org-eclipse-e4-ui-compatibility-editor Canvas,
+#org-eclipse-e4-ui-compatibility-editor Canvas > * {
+	background-color: #000000;
+}
+
+.MPartStack {
+	swt-unselected-hot-tab-color-background: #16161C;
+}
+
+.MPartStack.active {
+	swt-selected-tab-highlight: #2A3EB1;
+}
+
+CTabFolder {
+	swt-outer-keyline-color: #2E303E;
+	swt-tab-outline: #2E303E;
+	swt-unselected-tabs-color: #000000;
+	swt-selected-tab-fill: #16161C;
+}
+
+Hyperlink,
+ImageHyperlink {
+	color: #b8ff3d;
+}

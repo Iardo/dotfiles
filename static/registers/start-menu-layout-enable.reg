@@ -1,0 +1,10 @@
+Windows Registry Editor Version 5.00
+
+; The start menu takes the pins of C:\ProgramData\dotfiles\start-pins.json, a REG_EXPAND_SZ, like its group policy writes it.
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Explorer]
+"ConfigureStartPins"=dword:00000001
+"ConfigureStartPinsJSON"=hex(2):43,00,3a,00,5c,00,50,00,72,00,6f,00,67,00,72,00,61,00,6d,00,44,00,61,00,74,00,61,00,5c,00,64,00,6f,00,74,00,66,00,69,00,6c,00,65,00,73,00,5c,00,73,00,74,00,61,00,72,00,74,00,2d,00,70,00,69,00,6e,00,73,00,2e,00,6a,00,73,00,6f,00,6e,00,00,00
+
+; All apps as a list, 0 is by category and 1 is a grid.
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Start]
+"AllAppsViewMode"=dword:00000002

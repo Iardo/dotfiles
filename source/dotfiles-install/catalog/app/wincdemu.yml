@@ -1,0 +1,10 @@
+# Windows still asks to trust the driver, even with /UNATTENDED.
+win:
+  download:
+    url: https://github.com/sysprogs/WinCDEmu/releases/download/v{version}/WinCDEmu-{version}.exe
+    version: "4.1"
+    sha256: c47763631d20120057766f2f71f781bf958e22712da4ac933b21db0d615dc93c
+    dest: C:/Toolchain/wincdemu/{version}/WinCDEmu.exe
+    args:
+      - /UNATTENDED
+    creates: C:/Program Files (x86)/WinCDEmu/vmnt64.exe

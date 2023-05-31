@@ -1,0 +1,25 @@
+# Uninstalls the Copilot apps, for every user, and turns it off where Windows, Edge, Notepad and Paint have it.
+# Besides the packages of the store, the updater of Edge installs a desktop app, with its own uninstaller.
+# The one the start menu calls Copilot is the Microsoft 365 app, `Microsoft.MicrosoftOfficeHub`.
+# static/registers/copilot-enable.reg allows it again.
+win:
+  setup:
+    description: is uninstalled and turned off
+    unless: >-
+      if (Test-Path 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft Copilot') { exit 1 };
+      if (Get-AppxPackage -Name Microsoft.Copilot) { exit 1 };
+      if (Get-AppxPackage -Name Microsoft.MicrosoftOfficeHub) { exit 1 };
+      if ((Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsCopilot' -ErrorAction SilentlyContinue).TurnOffWindowsCopilot -ne 1) { exit 1 };
+      if ((Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Edge' -ErrorAction SilentlyContinue).HubsSidebarEnabled -ne 0) { exit 1 }
+    admin: true
+    command: >-
+      reg import '{repo}/static/registers/copilot-disable.reg';
+      $entry = 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft Copilot';
+      if (Test-Path $entry) {
+      Get-Process -Name copilotapp -ErrorAction SilentlyContinue | Stop-Process -Force;
+      $setup = (Get-ItemProperty $entry).UninstallString -replace '^"([^"]+)".*', '$1';
+      Start-Process $setup -ArgumentList '--uninstall', '--mscopilot', '--channel=stable', '--system-level', '--force-uninstall' -Wait;
+      if (Test-Path $entry) { throw 'the Copilot app is still installed' } };
+      $names = 'Microsoft.Copilot', 'Microsoft.MicrosoftOfficeHub';
+      Get-AppxProvisionedPackage -Online | Where-Object DisplayName -in $names | Remove-AppxProvisionedPackage -Online -AllUsers | Out-Null;
+      foreach ($name in $names) { Get-AppxPackage -AllUsers -Name $name | Remove-AppxPackage -AllUsers }

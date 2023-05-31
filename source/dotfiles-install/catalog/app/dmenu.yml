@@ -1,0 +1,14 @@
+gnu:
+  package:
+    fedora: dmenu
+
+  links:
+    dmenu-run.sh: ~/.config/dmenu/dmenu-run
+
+
+# A copy of it, Win+D opens it in the window manager.
+win:
+  requires: [app/fonts]
+
+  links:
+    dmenu.win.py: ~/.config/dmenu/dmenu.py

@@ -1,0 +1,14 @@
+gnu:
+  download:
+    url: https://raw.githubusercontent.com/Angelmmiguel/pm/{version}/zsh/pm.zsh
+    version: "v0.4"
+    dest: ~/.pm/pm.zsh
+    mode: "644"
+
+
+# pm is a zsh script, PowerShell gets its own with the same commands.
+win:
+  requires: [app/powershell]
+
+  links:
+    pm.win.ps1: ~/.pm/pm.ps1

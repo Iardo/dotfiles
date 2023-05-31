@@ -1,0 +1,38 @@
+# The parsers need a compiler and tree-sitter, telescope needs rg, fd and make.
+requires: [app/fd, app/git, app/ripgrep, dev/gcc, dev/make, dev/tree-sitter]
+
+gnu:
+  package:
+    fedora: neovim
+
+  links:
+    .: ~/.config/nvim
+
+
+win:
+  # Mason builds its tools with npm and pip, unpacks them with 7z, and awk-language-server compiles C++ with
+  # the tools of Visual Studio.
+  requires: [app/nanazip, app/visual-studio, dev/nodejs, dev/python3]
+
+  package:
+    windows: Neovim.Neovim
+
+  # The plugins of the lock file, the parsers and the Mason tools, so the first start has nothing left to fail at.
+  # XDG_CONFIG_HOME points at the repository, the link to the config is made after this.
+  setup:
+    description: installs its plugins, parsers and Mason tools
+    unless: >-
+      $env:XDG_CONFIG_HOME = '{repo}/config/app';
+      nvim -l '{repo}/config/app/nvim/lua/configs/parsers_missing.lua';
+      if ($LASTEXITCODE) { exit 1 };
+      nvim -l '{repo}/config/app/nvim/lua/configs/tools_missing.lua'
+    command: >-
+      $env:XDG_CONFIG_HOME = '{repo}/config/app';
+      nvim --headless -c "lua require('nvim-treesitter').install(require('configs.parsers')):wait(1800000)" -c qa;
+      nvim --headless -c MasonToolsInstallSync -c qa;
+      nvim -l '{repo}/config/app/nvim/lua/configs/parsers_missing.lua';
+      if ($LASTEXITCODE) { exit 1 };
+      nvim -l '{repo}/config/app/nvim/lua/configs/tools_missing.lua'
+
+  links:
+    .: ~/AppData/Local/nvim

@@ -1,0 +1,3 @@
+release:
+  name: rpmfusion-nonfree-release
+  url: https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-{releasever}.noarch.rpm

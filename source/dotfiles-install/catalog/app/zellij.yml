@@ -1,0 +1,21 @@
+gnu:
+  package:
+    fedora: zellij
+
+  repo:
+    fedora: zellij
+
+  links:
+    claude-quake.py: ~/.config/zellij/claude-quake.py
+    config.kdl: ~/.config/zellij/config.kdl
+    layouts: ~/.config/zellij/layouts
+
+
+win:
+  package:
+    windows: Zellij.Zellij
+
+  links:
+    claude-quake.py: ~/.config/zellij/claude-quake.py
+    config.kdl: ~/AppData/Roaming/Zellij/config/config.kdl
+    layouts: ~/AppData/Roaming/Zellij/config/layouts

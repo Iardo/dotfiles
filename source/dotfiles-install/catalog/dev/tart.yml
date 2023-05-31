@@ -1,0 +1,9 @@
+# Virtual machines on Apple Silicon. The Homebrew formula depends on softnet, which needs macOS Tahoe.
+mac:
+  download:
+    url: https://github.com/openai/tart/releases/download/{version}/tart.tar.gz
+    version: "2.43.0"
+    dest: ~/.local/tart/{version}
+    unpack: true
+    strip: 0
+    bin: [tart.app/Contents/MacOS/tart]

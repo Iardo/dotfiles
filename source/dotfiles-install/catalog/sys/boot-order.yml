@@ -1,0 +1,25 @@
+# Windows updates put the Windows Boot Manager back in front of Fedora in the firmware, and Windows has no setting
+# against it. A task puts Fedora first again each time Windows starts, so the reboot after that one goes to Fedora.
+# On a machine whose firmware has no Fedora entry it changes nothing, it starts working when Fedora is installed.
+# The task of SYSTEM is hidden from the user, who is let read it, the plan looks for its file.
+# It runs as SYSTEM, so its command is in the task itself, not in a file the user can write.
+# `Unregister-ScheduledTask -TaskName BootOrderFedora` as administrator stops it.
+win:
+  setup:
+    description: keeps Fedora first in the boot order
+    creates: C:/Windows/System32/Tasks/BootOrderFedora
+    admin: true
+    command: >-
+      $run = '[string]$entry = (bcdedit /enum firmware | Out-String) -split ''\r?\n\r?\n'' |
+      Where-Object { $_ -match ''\\EFI\\fedora\\'' } | Select-Object -First 1;
+      if ($entry -notmatch ''\{[0-9a-f-]{36}\}'') { exit 0 };
+      bcdedit /set ''{fwbootmgr}'' displayorder $Matches[0] /addfirst; exit $LASTEXITCODE';
+      & ([scriptblock]::Create($run.Replace('exit', 'return')));
+      if ($LASTEXITCODE -ne 0) { throw 'Fedora could not be put first' };
+      Register-ScheduledTask -Force -TaskName BootOrderFedora
+      -Action (New-ScheduledTaskAction -Execute powershell.exe -Argument "-NoProfile -Command `"$run`"")
+      -Trigger (New-ScheduledTaskTrigger -AtStartup)
+      -Principal (New-ScheduledTaskPrincipal -UserId SYSTEM -RunLevel Highest)
+      -Settings (New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries) | Out-Null;
+      icacls C:/Windows/System32/Tasks/BootOrderFedora /grant '*S-1-5-32-545:R' | Out-Null;
+      if ($LASTEXITCODE -ne 0) { throw 'users cannot read the task, the plan would not see it' }

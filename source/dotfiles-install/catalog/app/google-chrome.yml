@@ -1,0 +1,24 @@
+gnu:
+  package:
+    fedora: google-chrome-stable
+
+  repo:
+    fedora: google-chrome
+
+
+win:
+  package:
+    windows: Google.Chrome
+
+
+  # Without processes left in the background, nor starting with Windows.
+  setup:
+    description: does not stay in the background nor starts with Windows
+    unless: >-
+      if ((Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Google\Chrome' -ErrorAction SilentlyContinue).BackgroundModeEnabled -ne 0) { exit 1 };
+      if ((Get-Item 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run').Property -like 'GoogleChromeAutoLaunch*') { exit 1 }
+    admin: true
+    command: >-
+      reg import '{repo}/static/registers/chrome-background-disable.reg';
+      $run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run';
+      (Get-Item $run).Property -like 'GoogleChromeAutoLaunch*' | ForEach-Object { Remove-ItemProperty $run -Name $_ }

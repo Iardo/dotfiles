@@ -1,0 +1,3 @@
+win:
+  package:
+    windows: Microsoft.WinDbg

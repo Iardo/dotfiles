@@ -1,0 +1,13 @@
+# Sysinternals Suite, from the Microsoft Store. It includes
+# AccessChk, AccessEnum, ADExplorer, ADInsight, ADRestore, Autologon, Autoruns,
+# BGInfo, CacheSet, ClockRes, Contig, Coreinfo, CPU Stress, Ctrl2Cap,
+# DebugView, Desktops, Disk2vhd, DiskExt, DiskMon, DiskView, DU (Disk Usage),
+# EFSDump, FindLinks, Handle, Hex2dec, Junction, ListDLLs, LiveKd, LoadOrder, LogonSessions,
+# MoveFile, NotMyFault, NTFSInfo, PendMoves, PipeList, ProcDump, Process Explorer, Process Monitor,
+# PsExec, PsFile, PsGetSid, PsInfo, PsKill, PsList, PsLoggedOn, PsLogList, PsPasswd, PsPing,
+# PsService, PsShutdown, PsSuspend, RamMap, RDCMan, RegDelNull, Regjump, RU (Registry Usage),
+# SDelete, ShareEnum, ShellRunas, Sigcheck, Streams, Strings, Sync, Sysmon,
+# TCPView, Testlimit, VMMap, VolumeID, WhoIs, WinObj, ZoomIt.
+win:
+  package:
+    windows: msstore/9P7KNL5RWT25

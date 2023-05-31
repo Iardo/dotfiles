@@ -1,0 +1,14 @@
+gnu:
+  package:
+    fedora: yt-dlp
+
+
+win:
+  download:
+    url: https://github.com/yt-dlp/yt-dlp/releases/download/{version}/yt-dlp_win.zip
+    version: "2026.03.17"
+    sha256: cd54a6e94516bd7d56cc6842cef21278b7624d5e7f25d96aa8461ffb5d345067
+    dest: C:/Toolchain/yt-dlp/{version}
+    unpack: true
+    strip: 0
+    bin: [yt-dlp.exe]

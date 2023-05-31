@@ -1,0 +1,8 @@
+gnu:
+  package:
+    fedora: btop
+
+
+win:
+  package:
+    windows: aristocratos.btop4win

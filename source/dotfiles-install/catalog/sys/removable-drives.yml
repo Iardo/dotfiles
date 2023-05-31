@@ -1,0 +1,11 @@
+# Explorer shows each removable drive twice in the side bar, under This PC and again outside of it, only the first stays.
+win:
+  setup:
+    description: stops showing them twice in the side bar of the Explorer
+    admin: true
+    unless: >-
+      $key = 'Microsoft\Windows\CurrentVersion\Explorer\Desktop\NameSpace\DelegateFolders\{F5FB2C77-0E2F-4A16-A381-3E560C68BC83}';
+      exit [int]((Test-Path "HKLM:\SOFTWARE\$key") -or (Test-Path "HKLM:\SOFTWARE\WOW6432Node\$key"))
+    command: >-
+      reg import '{repo}/static/registers/removable-drives-sidebar-disable.reg';
+      Stop-Process -Name explorer -Force

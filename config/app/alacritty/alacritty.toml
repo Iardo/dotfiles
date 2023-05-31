@@ -1,0 +1,31 @@
+# Cursor
+# --------------------
+[cursor.style]
+shape = "Block"
+blinking = "Never"
+
+
+# Font
+# --------------------
+[font]
+size = 16
+
+[font.normal]
+family = "Iosevka Custom"
+
+# No bold anywhere, bold text uses the regular faces.
+[font.bold]
+family = "Iosevka Custom"
+style = "Regular"
+
+[font.bold_italic]
+family = "Iosevka Custom"
+style = "Italic"
+
+
+# Keybindings
+# --------------------
+[[keyboard.bindings]]
+key = "Return"
+mods = "Shift"
+chars = "\u001B\r"

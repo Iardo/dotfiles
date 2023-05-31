@@ -1,0 +1,101 @@
+/* The i3 bar, sized in vh so it keeps the pixels of Linux at any scale of Windows, 100vh are its 48 pixels. */
+:root {
+  --base: #000000;
+  --bad: #cc241d;
+  --degraded: #d79921;
+  --green: #b8ff3d;
+  --inactive: #999999;
+  --text: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  /* 12pt on Linux, 32 pixels. */
+  font-size: 66.67vh;
+  font-family: 'Iosevka Custom', 'Symbols Nerd Font';
+  font-weight: 400;
+  color: var(--text);
+  user-select: none;
+}
+
+body {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--base);
+}
+
+button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+#workspaces,
+#right,
+#status {
+  display: flex;
+  align-items: center;
+}
+
+#workspaces {
+  padding-left: 41.67vh;
+}
+
+.block {
+  white-space: pre;
+}
+
+/* The separator of i3, the clock keeps its own at the end. */
+.block::after {
+  content: '|';
+  margin: 0 41.67vh;
+}
+
+.good {
+  color: var(--green);
+}
+
+.degraded {
+  color: var(--degraded);
+}
+
+.bad {
+  color: var(--bad);
+}
+
+.workspace {
+  height: 100%;
+  padding: 0 31.25vh;
+  color: var(--inactive);
+}
+
+.workspace.displayed {
+  color: var(--text);
+}
+
+.workspace.focused {
+  color: var(--green);
+}
+
+.mode {
+  margin-left: 41.67vh;
+  padding: 0 31.25vh;
+  background: #689d6a;
+  color: #282828;
+}
+
+#tray {
+  display: flex;
+  gap: 20.83vh;
+  padding: 0 20.83vh;
+}
+
+#tray img {
+  width: 72.92vh;
+  height: 72.92vh;
+  cursor: pointer;
+}

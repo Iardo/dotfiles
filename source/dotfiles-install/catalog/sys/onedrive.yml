@@ -1,0 +1,33 @@
+# OneDrive is uninstalled and blocked, the user folders and the files it took go back to the user folder.
+# A new Windows installs it some minutes after the first logon, that pending setup is cancelled too.
+# It runs before the packages, so their shortcuts and documents do not land in OneDrive.
+# Its uninstaller may report an error and still remove it, what counts is that the program is gone.
+# It runs without administrator rights, winget refuses to uninstall a per user program with them.
+win:
+  requires: [sys/onedrive-policy, dev/python3]
+  setup:
+    description: is uninstalled and what it took goes back
+    early: true
+    unless: >-
+      $installed = @(@("$env:LOCALAPPDATA\Microsoft\OneDrive\OneDrive.exe", "$env:ProgramFiles\Microsoft OneDrive\OneDrive.exe", "${env:ProgramFiles(x86)}\Microsoft OneDrive\OneDrive.exe") | Where-Object { Test-Path $_ });
+      $drive = "$env:USERPROFILE\OneDrive";
+      $empty = (Test-Path $drive) -and -not (Get-ChildItem -LiteralPath $drive -Recurse -Force -File | Where-Object Name -notmatch '^(desktop\.ini|\.849C9593-.*)$');
+      $pending = (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -ErrorAction SilentlyContinue).OneDriveSetup -or (Get-Process -Name OneDriveSetup -ErrorAction SilentlyContinue);
+      python '{repo}/static/scripts/windows-onedrive.py' plan | Out-Null;
+      exit [int](-not ($LASTEXITCODE -eq 0 -and $installed.Count -eq 0 -and -not $empty -and -not $pending))
+    command: >-
+      Remove-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' OneDriveSetup -ErrorAction SilentlyContinue;
+      Get-Process -Name OneDriveSetup -ErrorAction SilentlyContinue | Wait-Process -Timeout 600;
+      Get-Process -Name OneDrive -ErrorAction SilentlyContinue | Stop-Process -Force;
+      Remove-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' OneDrive -ErrorAction SilentlyContinue;
+      $programs = @("$env:LOCALAPPDATA\Microsoft\OneDrive\OneDrive.exe", "$env:ProgramFiles\Microsoft OneDrive\OneDrive.exe", "${env:ProgramFiles(x86)}\Microsoft OneDrive\OneDrive.exe");
+      for ($try = 0; $try -lt 5 -and ($programs | Where-Object { Test-Path $_ }); $try++) {
+      winget uninstall --id Microsoft.OneDrive --exact --silent --accept-source-agreements;
+      Start-Sleep -Seconds 30 };
+      if ($programs | Where-Object { Test-Path $_ }) { Write-Host 'OneDrive is still installed'; exit 1 };
+      python '{repo}/static/scripts/windows-onedrive.py' apply;
+      if ($LASTEXITCODE) { exit $LASTEXITCODE };
+      $drive = "$env:USERPROFILE\OneDrive";
+      $empty = (Test-Path $drive) -and -not (Get-ChildItem -LiteralPath $drive -Recurse -Force -File | Where-Object Name -notmatch '^(desktop\.ini|\.849C9593-.*)$');
+      if ($empty) { Remove-Item -LiteralPath $drive -Recurse -Force }
+      elseif (Test-Path $drive) { Write-Host "$drive has files, it is kept" }

@@ -1,0 +1,22 @@
+gnu:
+  package:
+    fedora: discord
+
+  repo:
+    fedora: rpmfusion-nonfree
+
+
+win:
+  requires: [dev/python3]
+
+  package:
+    windows:
+      name: Discord.Discord
+      # Its installer opens the app and the browser unless it runs silent.
+      override: -s
+      close: Discord
+
+  setup:
+    description: takes the settings of the repository and opens minimized, not with Windows, it is closed for it
+    unless: python '{repo}/static/scripts/windows-discord.py' plan
+    command: python '{repo}/static/scripts/windows-discord.py' apply

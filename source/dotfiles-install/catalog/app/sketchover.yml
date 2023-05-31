@@ -1,0 +1,21 @@
+# Draws over the screen. Only its releases have it, neither Fedora nor winget do.
+gnu:
+  package:
+    fedora:
+      name: sketchover
+      url: https://github.com/ProAnima/Sketchover/releases/download/v0.6.0/Sketchover-0.6.0-1.x86_64.rpm
+
+
+win:
+  download:
+    url: https://github.com/ProAnima/Sketchover/releases/download/v{version}/Sketchover_{version}_x64-setup.exe
+    version: "0.6.0"
+    sha256: 0e6c27405062a21be7bcfa79217e462e003b9340fa55422d906251fb6cc13d2d
+    dest: C:/Toolchain/sketchover/{version}/sketchover-setup.exe
+    args:
+      - /S
+    version_command:
+      - powershell
+      - -NoProfile
+      - -Command
+      - (Get-Item "$env:LOCALAPPDATA/Sketchover/sketchover.exe" -ErrorAction Stop).VersionInfo.ProductVersion

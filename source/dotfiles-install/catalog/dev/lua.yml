@@ -1,0 +1,8 @@
+gnu:
+  package:
+    fedora: lua
+
+
+win:
+  package:
+    windows: DEVCOM.Lua

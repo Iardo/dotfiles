@@ -1,0 +1,16 @@
+Windows Registry Editor Version 5.00
+
+; Only the icon of the search, the button of the task view, a small taskbar with its icons in the center.
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Search]
+"SearchboxTaskbarMode"=dword:00000001
+
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced]
+"ShowTaskViewButton"=dword:00000001
+"IconSizePreference"=dword:00000000
+"TaskbarSize"=dword:00000001
+"TaskbarAl"=dword:00000001
+
+; The pinned icons, the file is copied there by static/scripts/windows-taskbar.py.
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Explorer]
+"StartLayoutFile"="C:\\ProgramData\\dotfiles\\taskbar-layout.xml"
+"LockedStartLayout"=dword:00000001

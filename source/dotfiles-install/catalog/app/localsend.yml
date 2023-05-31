@@ -1,0 +1,25 @@
+# Sends and receives files over the local network, with phones and other computers, like AirDrop.
+gnu:
+  requires: [dev/python3]
+
+  package:
+    fedora:
+      name: localsend_app
+      url: https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1-linux-x86-64.rpm
+
+  setup:
+    description: takes the settings of the repository, it is closed for it
+    unless: python3 '{repo}/static/scripts/localsend-settings.py' plan
+    command: python3 '{repo}/static/scripts/localsend-settings.py' apply
+
+
+win:
+  requires: [dev/python3]
+
+  package:
+    windows: LocalSend.LocalSend
+
+  setup:
+    description: takes the settings of the repository, it is closed for it
+    unless: python '{repo}/static/scripts/localsend-settings.py' plan
+    command: python '{repo}/static/scripts/localsend-settings.py' apply

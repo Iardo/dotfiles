@@ -1,0 +1,8 @@
+gnu:
+  package:
+    fedora: iaito
+
+
+win:
+  package:
+    windows: RadareOrg.iaito

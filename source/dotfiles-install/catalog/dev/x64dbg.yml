@@ -1,0 +1,3 @@
+win:
+  package:
+    windows: x64dbg.x64dbg

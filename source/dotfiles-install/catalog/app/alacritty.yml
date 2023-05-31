@@ -1,0 +1,15 @@
+gnu:
+  package:
+    fedora: alacritty
+
+  links:
+    alacritty.toml: ~/.config/alacritty/alacritty.toml
+
+
+win:
+  package:
+    windows: Alacritty.Alacritty
+
+  links:
+    alacritty.toml: ~/AppData/Roaming/alacritty/common.toml
+    alacritty.win.toml: ~/AppData/Roaming/alacritty/alacritty.toml

@@ -1,0 +1,10 @@
+# Windows PowerShell blocks every script on a new Windows, npm.ps1 too. RemoteSigned, which PowerShell 7 already has,
+# runs the local ones and asks a signature of the downloaded ones.
+# static/registers/powershell-scripts-disable.reg blocks them again.
+win:
+  setup:
+    description: lets Windows PowerShell run local scripts, like npm.ps1
+    unless: >-
+      $key = 'HKCU:\SOFTWARE\Microsoft\PowerShell\1\ShellIds\Microsoft.PowerShell';
+      exit [int]((Get-ItemProperty $key -ErrorAction SilentlyContinue).ExecutionPolicy -ne 'RemoteSigned')
+    command: reg import '{repo}/static/registers/powershell-scripts-enable.reg'

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style-scheme id="tableplus-theme" _name="Dark" version="1.0">
+<!-- SQL Styles -->
+<style name="custom-sql:bracket-quoted-string" foreground="#B72720"/>
+<style name="def:floating-point" foreground="#B57AFF"/>
+<style name="custom-sql:backtick-quoted-string" foreground="#F9B746"/>
+<style name="text" foreground="#C0C0C0"/>
+<style name="custom-sql:double-quoted-string" foreground="#E04978"/>
+<style name="selection" background="#476287"/>
+<style name="def:keyword" foreground="#529BD8"/>
+<style name="def:comment" foreground="#009B31"/>
+<style name="def:string" foreground="#CA6E6E"/>
+<style name="def:decimal" foreground="#B57AFF"/>
+
+
+</style-scheme>

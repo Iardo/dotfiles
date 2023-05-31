@@ -1,0 +1,25 @@
+gnu:
+  package:
+    fedora: [akmod-nvidia, xorg-x11-drv-nvidia-cuda]
+
+  repo:
+    fedora: [rpmfusion-free, rpmfusion-nonfree]
+
+win:
+  download:
+    url: https://us.download.nvidia.com/Windows/{version}/{version}-desktop-win10-win11-64bit-international-dch-whql.exe
+    version: "621.47"
+    sha256: 8b85d8d1b3012b98b153fa7709e807656c44fdccf7ea470f68b02399cd8d7cd5
+    dest: C:/Toolchain/nvidia/{version}/driver.exe
+    args:
+      - -s
+      - -noreboot
+    # Windows has the new version at once, nvidia-smi only after a restart.
+    # The last five digits of its number are the NVIDIA one, 32.0.16.2147 is 621.47.
+    version_command:
+      - powershell
+      - -NoProfile
+      - -Command
+      - >-
+        $v = (Get-CimInstance Win32_VideoController -Filter "Name like 'NVIDIA%'").DriverVersion.Replace('.', '');
+        $v.Substring($v.Length - 5).Insert(3, '.')

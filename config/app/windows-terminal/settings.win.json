@@ -1,0 +1,133 @@
+{
+    "$help": "https://aka.ms/terminal-documentation",
+    "$schema": "https://aka.ms/terminal-profiles-schema",
+    "actions": [
+        {
+            "command": {
+                "action": "globalSummon",
+                "name": "_quake",
+                "dropdownDuration": 200,
+                "monitor": "toMouse",
+                "toggleVisibility": true
+            },
+            "id": "User.quake"
+        }
+    ],
+    "copyFormatting": "none",
+    "copyOnSelect": false,
+    "defaultProfile": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
+    "keybindings": [
+        {
+            "id": "Terminal.CopyToClipboard",
+            "keys": "ctrl+c"
+        },
+        {
+            "id": "Terminal.PasteFromClipboard",
+            "keys": "ctrl+v"
+        },
+        {
+            "id": "Terminal.DuplicatePaneAuto",
+            "keys": "alt+shift+d"
+        },
+        {
+            "id": "User.quake",
+            "keys": "win+`"
+        }
+    ],
+    "newTabMenu": [
+        {
+            "type": "remainingProfiles"
+        }
+    ],
+    "profiles": {
+        "defaults": {
+            "cursorShape": "filledBox",
+            "intenseTextStyle": "none",
+            "font": {
+                "face": "Iosevka Custom, Symbols Nerd Font",
+                "size": 14
+            }
+        },
+        "list": [
+            {
+                "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
+                "hidden": false,
+                "name": "Windows PowerShell"
+            },
+            {
+                "commandline": "%SystemRoot%\\System32\\cmd.exe",
+                "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
+                "hidden": false,
+                "name": "Command Prompt"
+            },
+            {
+                "guid": "{b453ae62-4e3d-5e58-b989-0a998ec441b8}",
+                "hidden": false,
+                "name": "Azure Cloud Shell",
+                "source": "Windows.Terminal.Azure"
+            },
+            {
+                "guid": "{6b2cbf29-cd80-568b-8bb9-2641df7bdbf1}",
+                "hidden": false,
+                "name": "Developer Command Prompt for VS 18 [Preview]",
+                "source": "Windows.Terminal.VisualStudio"
+            },
+            {
+                "guid": "{762f4cd5-30c1-551b-ad5c-fdd77d36f54e}",
+                "hidden": false,
+                "name": "Developer PowerShell for VS 18 [Preview]",
+                "source": "Windows.Terminal.VisualStudio"
+            },
+            {
+                "guid": "{2937a9ce-2925-59d6-bcac-e34d0e4fd727}",
+                "hidden": false,
+                "name": "Ubuntu-26.04",
+                "source": "Microsoft.WSL"
+            },
+            {
+                "commandline": "pwsh.exe -NoLogo -NoProfileLoadTime",
+                "guid": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
+                "hidden": false,
+                "name": "PowerShell",
+                "source": "Windows.Terminal.PowershellCore"
+            },
+            {
+                "colorScheme": "Alacritty",
+                "commandline": "zellij.exe attach --create quake options --default-layout quake",
+                "environment": {
+                    "SHELL": "pwsh.exe"
+                },
+                "guid": "{2f0c6d1e-8a4b-4c57-9e3a-71b5d0a9c4f2}",
+                "hidden": false,
+                "name": "quake",
+                "startingDirectory": "%USERPROFILE%"
+            }
+        ]
+    },
+    "schemes": [
+        {
+            "background": "#181818",
+            "black": "#181818",
+            "blue": "#6A9FB5",
+            "brightBlack": "#6B6B6B",
+            "brightBlue": "#82B8C8",
+            "brightCyan": "#93D3C3",
+            "brightGreen": "#AAC474",
+            "brightPurple": "#C28CB8",
+            "brightRed": "#C55555",
+            "brightWhite": "#F8F8F8",
+            "brightYellow": "#FECA88",
+            "cursorColor": "#D8D8D8",
+            "cyan": "#75B5AA",
+            "foreground": "#D8D8D8",
+            "green": "#90A959",
+            "name": "Alacritty",
+            "purple": "#AA759F",
+            "red": "#AC4242",
+            "white": "#D8D8D8",
+            "yellow": "#F4BF75"
+        }
+    ],
+    "themes": []
+}

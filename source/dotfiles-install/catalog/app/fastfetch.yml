@@ -1,0 +1,8 @@
+gnu:
+  package:
+    fedora: fastfetch
+
+
+win:
+  package:
+    windows: Fastfetch-cli.Fastfetch

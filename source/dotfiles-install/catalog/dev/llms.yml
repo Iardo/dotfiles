@@ -1,0 +1,15 @@
+# The global rules, skills and commands of the LLM agents, from the private repository `.llms`.
+# Its `linkdirs` links them in ~/.claude and ~/.roo.
+requires: [dev/github-repos]
+
+gnu:
+  setup:
+    description: links the global files of the LLM agents
+    creates: ~/.claude/links.json
+    command: bash "$HOME/works/iardo/software/gitrepo/.llms/linkdirs.sh"
+
+win:
+  setup:
+    description: links the global files of the LLM agents
+    creates: ~/.claude/links.json
+    command: '& "$HOME/works/iardo/software/gitrepo/.llms/linkdirs.bat"; if ($LASTEXITCODE -ne 0) { throw ''linkdirs failed'' }'

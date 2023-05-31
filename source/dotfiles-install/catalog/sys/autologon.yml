@@ -1,0 +1,15 @@
+# Signs in by itself at boot. Autologon of Sysinternals keeps the password encrypted in Windows, it is typed
+# in its window once on each machine and never goes into the repository. A Microsoft account takes its
+# password, not the PIN.
+win:
+  requires: [app/sysinternals]
+
+  setup:
+    description: asks for your password to sign in by itself
+    unless: >-
+      exit [int]((Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon').AutoAdminLogon -ne '1')
+    admin: true
+    command: >-
+      Start-Process "$env:LOCALAPPDATA\Microsoft\WindowsApps\Autologon.exe" -ArgumentList "/accepteula" -Wait;
+      if ((Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon').AutoAdminLogon -ne '1')
+      { throw 'the automatic sign in was not enabled' }

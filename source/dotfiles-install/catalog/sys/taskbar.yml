@@ -1,0 +1,12 @@
+# The taskbar: search as an icon, the task view, small and centered, hidden until the mouse gets there, and pinned
+# from left to right Explorer, Chrome, Windows Terminal and VS Code, see config/app/taskbar/layout.xml.
+# The icons of the tray and their order are in config/app/taskbar/tray.json.
+# static/registers/taskbar-compact-disable.reg goes back to the defaults, but for the auto hide.
+win:
+  requires: [app/google-chrome, app/vscode, app/windows-terminal, dev/python3]
+
+  setup:
+    description: is compact, hides itself and orders its icons
+    unless: python '{repo}/static/scripts/windows-taskbar.py' plan
+    admin: true
+    command: python '{repo}/static/scripts/windows-taskbar.py' apply

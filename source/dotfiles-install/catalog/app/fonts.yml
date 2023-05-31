@@ -1,0 +1,9 @@
+config: static/font
+
+gnu:
+  links:
+    "*": ~/.local/share/fonts
+
+
+win:
+  fonts: ["*.otf", "*.ttf"]

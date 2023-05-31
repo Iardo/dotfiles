@@ -1,0 +1,8 @@
+gnu:
+  package:
+    fedora: cutter-re
+
+
+win:
+  package:
+    windows: Rizin.Cutter

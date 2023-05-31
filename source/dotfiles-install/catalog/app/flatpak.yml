@@ -1,0 +1,7 @@
+gnu:
+  package:
+    fedora: flatpak
+
+  setup:
+    creates: ~/.local/share/flatpak/repo/config
+    command: flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo

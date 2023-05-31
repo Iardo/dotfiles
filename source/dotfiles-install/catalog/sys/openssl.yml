@@ -1,0 +1,4 @@
+# The Periphery binary links against the OpenSSL of Homebrew.
+mac:
+  package:
+    macos: openssl@3

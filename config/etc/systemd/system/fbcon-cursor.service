@@ -1,0 +1,12 @@
+[Unit]
+Description=Stop the blinking cursor of the text console
+After=getty@tty1.service ly@tty1.service
+
+[Service]
+Type=oneshot
+# fbcon takes the console over when a screen is first used and that brings the blinking back, so it waits for it.
+ExecStartPre=/usr/bin/sleep 3
+ExecStart=/bin/sh -c 'echo 0 > /sys/class/graphics/fbcon/cursor_blink'
+
+[Install]
+WantedBy=multi-user.target

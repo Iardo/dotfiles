@@ -1,0 +1,10 @@
+gnu:
+  requires: [dev/glsl]
+
+  package:
+    fedora: [spirv-tools, vulkan-headers, vulkan-loader-devel, vulkan-tools, vulkan-validation-layers]
+
+
+win:
+  package:
+    windows: KhronosGroup.VulkanSDK

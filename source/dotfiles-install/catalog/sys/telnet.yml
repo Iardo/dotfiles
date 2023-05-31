@@ -1,0 +1,3 @@
+# A small feature of Windows that needs no virtualization, the test host of the emulator enables it.
+win:
+  features: [TelnetClient]

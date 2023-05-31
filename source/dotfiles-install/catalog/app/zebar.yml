@@ -1,0 +1,12 @@
+# The top bar, it looks like the i3 bar.
+win:
+  requires: [app/fonts]
+
+  package:
+    windows:
+      name: glzr-io.zebar
+      creates: C:/Program Files/glzr.io/Zebar/zebar.exe
+
+  links:
+    bar.win: ~/.glzr/zebar/dotfiles
+    settings.win.json: ~/.glzr/zebar/settings.json

@@ -1,0 +1,12 @@
+win:
+  download:
+    url: https://github.com/semiloker/Kestrel/releases/download/v{version}/kestrel-v{version}-win64.zip
+    version: "1.6.0"
+    sha256: c99698de5a975cc9d36e1b8c673c14102b55d2b954cac597701c181918bc3f6a
+    dest: C:/Program Files/Kestrel/{version}
+    strip: 0
+    unpack: true
+    bin:
+      - kestrel.exe
+    shortcuts:
+      Kestrel: kestrel.exe

@@ -1,0 +1,6 @@
+gnu:
+  download:
+    url: https://github.com/orf/gping/releases/download/gping-v{version}/gping-Linux-gnu-x86_64.tar.gz
+    version: "1.21.0"
+    dest: ~/.local/bin/gping
+    extract: gping

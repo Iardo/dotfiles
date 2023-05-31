@@ -1,0 +1,19 @@
+[
+  {"name": "Bluetooth", "match": "{6DA68F06-00F1-4E6E-8158-7F1FFD4F9DB9}", "visible": false},
+  {"name": "Windows Security", "match": "SecurityHealthSystray.exe", "visible": false},
+  {"name": "QuickLook", "match": "QuickLook.exe", "visible": false},
+  {"name": "MarkerOn", "match": "markeron.exe", "visible": false},
+  {"name": "AutoHotkey", "match": "AutoHotkey64.exe", "visible": false},
+  {"name": "NVIDIA", "match": "NVDisplay.Container.exe", "visible": false},
+  {"name": "Flameshot", "match": "flameshot.exe", "visible": false},
+  {"name": "Windows Terminal", "match": "WindowsTerminal.exe", "visible": false},
+  {"name": "Zebar", "match": "zebar.exe", "visible": false},
+  {"name": "Epic Games Launcher", "match": "EpicGamesLauncher.exe", "visible": true},
+  {"name": "OBS Studio", "match": "obs64.exe", "visible": true},
+  {"name": "LocalSend", "match": "localsend_app.exe", "visible": true},
+  {"name": "Discord", "match": "Discord.exe", "visible": true},
+  {"name": "Steam", "match": "steam.exe", "visible": true},
+  {"name": "Free Download Manager", "match": "fdm.exe", "visible": true},
+  {"name": "GOG Galaxy", "match": "GalaxyClient.exe", "visible": true},
+  {"name": "Safely remove hardware", "match": "{7820AE78-23E3-4229-82C1-E41CB67D5B9C}", "visible": true}
+]
