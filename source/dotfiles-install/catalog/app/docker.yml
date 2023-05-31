@@ -1,0 +1,10 @@
+package:
+  fedora: [containerd.io, docker-buildx-plugin, docker-ce, docker-ce-cli, docker-compose-plugin]
+
+repo:
+  fedora: docker-ce
+
+services:
+  start: [docker.service]
+
+groups: [docker]

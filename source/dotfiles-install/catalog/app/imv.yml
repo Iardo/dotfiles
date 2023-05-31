@@ -1,0 +1,5 @@
+package:
+  fedora: imv
+
+links:
+  quicklook.conf: ~/.config/imv/quicklook.conf

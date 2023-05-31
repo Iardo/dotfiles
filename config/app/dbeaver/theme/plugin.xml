@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <extension point="org.eclipse.e4.ui.css.swt.theme">
+      <theme
+         basestylesheeturi="css/uaihu.css"
+         id="dev.iardo.dbeaver.theme.uaihu"
+         isDarkTheme="true"
+         label="Uaihu"
+         os="linux">
+      </theme>
+   </extension>
+</plugin>

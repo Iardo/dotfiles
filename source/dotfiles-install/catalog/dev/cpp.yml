@@ -1,0 +1,2 @@
+package:
+  fedora: [bear, clang, clang-tools-extra, cmake, cppcheck, gcc, gcc-c++, gdb, gtk3-devel, lldb, make, meson, ninja-build, perf]

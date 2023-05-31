@@ -1,0 +1,9 @@
+package:
+  fedora: zellij
+
+repo:
+  fedora: zellij
+
+links:
+  config.kdl: ~/.config/zellij/config.kdl
+  layouts: ~/.config/zellij/layouts

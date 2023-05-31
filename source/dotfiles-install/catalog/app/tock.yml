@@ -1,0 +1,5 @@
+download:
+  url: https://github.com/kriuchkov/tock/releases/download/{version}/tock_Linux_x86_64.tar.gz
+  version: "v2.3.0"
+  dest: ~/.local/bin/tock
+  extract: tock

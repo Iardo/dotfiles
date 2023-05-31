@@ -1,0 +1,5 @@
+download:
+  url: https://github.com/SpatiumPortae/portal/releases/download/v{version}/portal_{version}_Linux_x86_64.tar.gz
+  version: "1.2.3"
+  dest: ~/.local/bin/portal
+  extract: portal

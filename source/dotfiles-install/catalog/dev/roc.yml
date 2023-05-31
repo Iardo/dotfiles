@@ -1,0 +1,5 @@
+download:
+  url: https://github.com/roc-lang/roc/releases/download/{version}/roc-linux_x86_64-{version}.tar.gz
+  version: "0.1.0"
+  dest: ~/.local/bin/roc
+  extract: roc-linux_x86_64-{version}/roc

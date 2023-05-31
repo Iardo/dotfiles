@@ -1,0 +1,4 @@
+download:
+  url: https://github.com/0xjuanma/helm/releases/download/{version}/helm-linux-amd64
+  version: "v0.9.0"
+  dest: ~/.local/bin/helm

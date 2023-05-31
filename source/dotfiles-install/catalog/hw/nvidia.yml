@@ -1,0 +1,5 @@
+package:
+  fedora: [akmod-nvidia, xorg-x11-drv-nvidia-cuda]
+
+repo:
+  fedora: [rpmfusion-free, rpmfusion-nonfree]

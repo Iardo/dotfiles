@@ -1,0 +1,5 @@
+download:
+  url: https://raw.githubusercontent.com/Angelmmiguel/pm/{version}/zsh/pm.zsh
+  version: "v0.4"
+  dest: ~/.pm/pm.zsh
+  mode: "644"

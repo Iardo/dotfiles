@@ -1,0 +1,4 @@
+package:
+  fedora:
+    name: balena-etcher
+    url: https://github.com/balena-io/etcher/releases/download/v2.1.9/balena-etcher-2.1.9-1.x86_64.rpm

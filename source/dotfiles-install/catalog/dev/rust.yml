@@ -1,0 +1,6 @@
+package:
+  fedora: rustup
+
+setup:
+  creates: ~/.cargo/bin/rustup
+  command: rustup-init -y --no-modify-path --profile default --default-toolchain stable

@@ -1,0 +1,8 @@
+package:
+  fedora: xdg-user-dirs
+
+links:
+  mimeapps.list: ~/.config/mimeapps.list
+  user-dirs.conf: ~/.config/user-dirs.conf
+  user-dirs.dirs: ~/.config/user-dirs.dirs
+  user-dirs.locale: ~/.config/user-dirs.locale

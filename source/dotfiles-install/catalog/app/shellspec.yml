@@ -1,0 +1,6 @@
+download:
+  url: https://github.com/shellspec/shellspec/releases/download/{version}/shellspec-dist.tar.gz
+  version: "0.28.1"
+  dest: ~/.local/shellspec/{version}
+  unpack: true
+  bin: [shellspec]

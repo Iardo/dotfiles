@@ -1,0 +1,2 @@
+package:
+  fedora: [egl-utils, mesa-libGLU, libstdc++-devel, pkgconf-pkg-config, unzip, which, xz, zip]

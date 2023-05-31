@@ -1,0 +1,2 @@
+package:
+  fedora: [libvirt-daemon-kvm, libvirt-daemon-config-network, libvirt-client]

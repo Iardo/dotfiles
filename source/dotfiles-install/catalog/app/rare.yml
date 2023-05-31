@@ -1,0 +1,5 @@
+download:
+  url: https://github.com/zix99/rare/releases/download/{version}/rare_{version}_Linux_x86_64.tar.gz
+  version: "0.5.6"
+  dest: ~/.local/bin/rare
+  extract: rare

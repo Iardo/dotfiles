@@ -1,0 +1,8 @@
+package:
+  fedora: ly
+
+services:
+  enable: [ly@tty1.service]
+  disable: [lightdm.service]
+
+requires: [app/xorg]

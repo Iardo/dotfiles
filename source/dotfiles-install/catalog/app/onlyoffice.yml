@@ -1,0 +1,5 @@
+# The vendor only publishes the rpm, "latest" is not pinned to a version.
+package:
+  fedora:
+    name: onlyoffice-desktopeditors
+    url: https://github.com/ONLYOFFICE/DesktopEditors/releases/latest/download/onlyoffice-desktopeditors.x86_64.rpm

@@ -1,0 +1,5 @@
+download:
+  url: https://github.com/domcyrus/rustnet/releases/download/{version}/rustnet-{version}-x86_64-unknown-linux-gnu.tar.gz
+  version: "v1.7.0"
+  dest: ~/.local/bin/rustnet
+  extract: rustnet-{version}-x86_64-unknown-linux-gnu/rustnet

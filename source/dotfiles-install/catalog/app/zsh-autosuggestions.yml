@@ -1,0 +1,5 @@
+download:
+  url: https://github.com/zsh-users/zsh-autosuggestions/archive/refs/tags/v{version}.tar.gz
+  version: "0.7.1"
+  dest: ~/.local/share/zsh/plugins/zsh-autosuggestions
+  unpack: true

@@ -1,0 +1,5 @@
+download:
+  url: https://github.com/openziti/zrok/releases/download/v{version}/zrok_{version}_linux_amd64.tar.gz
+  version: "2.0.12"
+  dest: ~/.local/bin/zrok2
+  extract: zrok2

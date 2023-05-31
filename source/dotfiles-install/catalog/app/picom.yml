@@ -1,0 +1,5 @@
+package:
+  fedora: picom
+
+links:
+  picom.conf: ~/.config/picom/picom.conf

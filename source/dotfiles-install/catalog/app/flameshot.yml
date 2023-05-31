@@ -1,0 +1,5 @@
+package:
+  fedora: flameshot
+
+seeds:
+  flameshot.ini: ~/.config/flameshot/flameshot.ini

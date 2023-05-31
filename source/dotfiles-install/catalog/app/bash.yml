@@ -1,0 +1,12 @@
+package:
+  fedora: bash
+
+links:
+  .bash_alias: ~/.bash_alias
+  .bash_cfg: ~/.bash_cfg
+  .bash_dev: ~/.bash_dev
+  .bash_logout: ~/.bash_logout
+  .bash_nvm: ~/.bash_nvm
+  .bash_out: ~/.bash_out
+  .bash_profile: ~/.bash_profile
+  .bashrc: ~/.bashrc

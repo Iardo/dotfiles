@@ -1,0 +1,5 @@
+download:
+  url: https://github.com/zsh-users/zsh-completions/archive/refs/tags/{version}.tar.gz
+  version: "0.36.0"
+  dest: ~/.local/share/zsh/plugins/zsh-completions
+  unpack: true

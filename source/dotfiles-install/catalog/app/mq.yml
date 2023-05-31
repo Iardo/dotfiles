@@ -1,0 +1,4 @@
+download:
+  url: https://github.com/harehare/mq/releases/download/{version}/mq-x86_64-unknown-linux-gnu
+  version: "v0.10.2"
+  dest: ~/.local/bin/mq

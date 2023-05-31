@@ -1,0 +1,7 @@
+requires: [dev/gdb, dev/pygments]
+
+download:
+  url: https://github.com/cyrus-and/gdb-dashboard/raw/{version}/.gdbinit
+  version: "v0.17.5"
+  dest: ~/.gdbinit
+  mode: "644"

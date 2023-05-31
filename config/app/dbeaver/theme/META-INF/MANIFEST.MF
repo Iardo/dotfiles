@@ -1,0 +1,7 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Uaihu theme
+Bundle-SymbolicName: dev.iardo.dbeaver.theme;singleton:=true
+Bundle-Version: 1.0.0
+Require-Bundle: org.eclipse.e4.ui.css.swt.theme,
+ org.eclipse.ui.themes

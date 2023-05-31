@@ -1,0 +1,2 @@
+package:
+  fedora: [PackageKit, PackageKit-command-not-found]

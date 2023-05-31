@@ -1,0 +1,5 @@
+package:
+  fedora: discord
+
+repo:
+  fedora: rpmfusion-nonfree

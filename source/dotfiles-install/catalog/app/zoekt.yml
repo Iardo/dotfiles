@@ -1,0 +1,20 @@
+source:
+  git: https://github.com/sourcegraph/zoekt.git
+  version: "2026-11-29"
+  versions:
+    "2026-11-29": 04fdd8c03837bb4bc5f4b725da751d6fa4d8cad0
+  prefix: ~/.local/zoekt/{version}
+  creates: bin/zoekt
+  bin: [bin/zoekt, bin/zoekt-index, bin/zoekt-git-index, bin/zoekt-webserver]
+  depends:
+    fedora: [git, golang]
+  build:
+    - go build -trimpath -ldflags="-s -w" -o out/zoekt ./cmd/zoekt
+    - go build -trimpath -ldflags="-s -w" -o out/zoekt-index ./cmd/zoekt-index
+    - go build -trimpath -ldflags="-s -w" -o out/zoekt-git-index ./cmd/zoekt-git-index
+    - go build -trimpath -ldflags="-s -w" -o out/zoekt-webserver ./cmd/zoekt-webserver
+  install:
+    - install -Dm755 out/zoekt {prefix}/bin/zoekt
+    - install -Dm755 out/zoekt-index {prefix}/bin/zoekt-index
+    - install -Dm755 out/zoekt-git-index {prefix}/bin/zoekt-git-index
+    - install -Dm755 out/zoekt-webserver {prefix}/bin/zoekt-webserver

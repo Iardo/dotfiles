@@ -1,0 +1,8 @@
+requires: [dev/cpp, dev/llvm]
+
+download:
+  url: https://github.com/odin-lang/Odin/releases/download/{version}/odin-linux-amd64-{version}.tar.gz
+  version: "dev-2026-11a"
+  dest: ~/.local/odin/{version}
+  unpack: true
+  bin: [odin]

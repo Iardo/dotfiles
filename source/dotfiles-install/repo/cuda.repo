@@ -1,0 +1,7 @@
+[cuda]
+name=CUDA of NVIDIA
+baseurl=https://developer.download.nvidia.com/compute/cuda/repos/fedora$releasever/x86_64
+enabled=1
+gpgcheck=1
+gpgkey=https://developer.download.nvidia.com/compute/cuda/repos/fedora$releasever/x86_64/73CD9B30.pub
+excludepkgs=nvidia-* libnvidia-* kmod-nvidia* akmod-nvidia* dkms-nvidia* xorg-x11-drv-nvidia*

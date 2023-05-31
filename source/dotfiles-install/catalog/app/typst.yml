@@ -1,0 +1,5 @@
+download:
+  url: https://github.com/typst/typst/releases/download/{version}/typst-x86_64-unknown-linux-musl.tar.xz
+  version: "v0.15.1"
+  dest: ~/.local/bin/typst
+  extract: typst-x86_64-unknown-linux-musl/typst

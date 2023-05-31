@@ -1,0 +1,4 @@
+download:
+  url: https://github.com/Owloops/updo/releases/download/{version}/updo_Linux_x86_64
+  version: "v0.6.1"
+  dest: ~/.local/bin/updo

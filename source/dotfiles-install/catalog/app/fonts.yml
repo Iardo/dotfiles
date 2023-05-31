@@ -1,0 +1,4 @@
+config: static/font
+
+links:
+  "*": ~/.local/share/fonts

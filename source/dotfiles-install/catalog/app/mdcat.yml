@@ -1,0 +1,5 @@
+download:
+  url: https://github.com/Skardyy/mcat/releases/download/{version}/mcat-{version}-x86_64-unknown-linux-gnu.tar.xz
+  version: "v0.6.9"
+  dest: ~/.local/bin/mdcat
+  extract: mcat-{version}-x86_64-unknown-linux-gnu/mcat

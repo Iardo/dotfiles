@@ -1,0 +1,4 @@
+package:
+  fedora: thunar-archive-plugin
+
+requires: [app/xarchiver]

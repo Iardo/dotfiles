@@ -1,0 +1,6 @@
+download:
+  url: https://github.com/microsoft/DirectXShaderCompiler/releases/download/{version}/linux_dxc_2026_09_28.x86_x64.tar.gz
+  version: "v1.9.2609"
+  dest: ~/.local/dxc/{version}
+  unpack: true
+  bin: [bin/dxc]

@@ -1,0 +1,8 @@
+requires: [dev/cpp, dev/flutter-linux]
+
+download:
+  url: https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_{version}-stable.tar.xz
+  version: "3.50.1"
+  dest: ~/.local/flutter/{version}
+  unpack: true
+  bin: [bin/flutter, bin/dart]

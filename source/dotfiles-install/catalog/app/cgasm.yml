@@ -1,0 +1,13 @@
+source:
+  git: https://github.com/bnagy/cgasm.git
+  version: v1.0.0
+  prefix: ~/.local/cgasm/{version}
+  creates: bin/cgasm
+  bin: [bin/cgasm]
+  depends:
+    fedora: [git, golang]
+  build:
+    - '[ -f go.mod ] || go mod init github.com/bnagy/cgasm'
+    - go build -trimpath -ldflags="-s -w" -o cgasm .
+  install:
+    - install -Dm755 cgasm {prefix}/bin/cgasm

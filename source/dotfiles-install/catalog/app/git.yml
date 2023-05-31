@@ -1,0 +1,10 @@
+package:
+  fedora: git
+
+links:
+  .gitconfig: ~/.gitconfig
+  .gitconfig_iarz: ~/.gitconfig_iarz
+  .gitconfig_rootstack: ~/.gitconfig_rootstack
+  .gitignore_global: ~/.gitignore_global
+
+requires: [app/delta]

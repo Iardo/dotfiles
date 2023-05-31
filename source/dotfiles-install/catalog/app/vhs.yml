@@ -1,0 +1,4 @@
+package:
+  fedora: vhs
+
+requires: [app/ffmpeg]

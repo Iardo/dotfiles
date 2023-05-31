@@ -1,0 +1,10 @@
+package:
+  fedora: tableplus
+
+repo:
+  fedora: tableplus
+
+links:
+  settings.json: ~/.tableplus/settings/settings.json
+  tableplus.sh: ~/.local/bin/tableplus
+  tableplus-theme.xml: ~/.tableplus/settings/tableplus-theme.xml
