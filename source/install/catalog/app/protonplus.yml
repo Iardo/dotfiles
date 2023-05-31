@@ -1,0 +1,4 @@
+download:
+  url: https://github.com/Vysp3r/ProtonPlus/releases/download/v{version}/ProtonPlus-{version}-anylinux-x86_64.AppImage
+  version: "0.6.9"
+  dest: ~/.local/bin/protonplus

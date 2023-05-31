@@ -1,0 +1,17 @@
+source:
+  git: https://github.com/chris-marsh/galendae.git
+  version: "2023-01-22"
+  versions:
+    "2023-01-22": 7cf032bba678c0782412d3407fabdc750f966f3f
+  prefix: ~/.local/galendae/{version}
+  creates: bin/galendae
+  bin: [bin/galendae]
+  depends:
+    fedora: [gcc, git, gtk3-devel, make]
+  build:
+    - make release
+  install:
+    - install -Dm755 galendae {prefix}/bin/galendae
+
+links:
+  galendae.conf: ~/.config/galendae/galendae.conf

@@ -1,0 +1,5 @@
+download:
+  url: https://github.com/yorukot/superfile/releases/download/v{version}/superfile-linux-v{version}-amd64.tar.gz
+  version: "1.6.1"
+  dest: ~/.local/bin/spf
+  extract: ./dist/superfile-linux-v{version}-amd64/spf

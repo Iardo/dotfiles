@@ -1,0 +1,5 @@
+package:
+  fedora: google-chrome-stable
+
+repo:
+  fedora: google-chrome

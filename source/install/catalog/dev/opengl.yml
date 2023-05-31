@@ -1,0 +1,2 @@
+package:
+  fedora: [glfw-devel, mesa-libGL-devel, mesa-libGLU-devel]

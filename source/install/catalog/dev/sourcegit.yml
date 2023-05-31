@@ -1,0 +1,4 @@
+package:
+  fedora:
+    name: sourcegit
+    url: https://github.com/sourcegit-org/sourcegit/releases/download/v2026.25/sourcegit-2026.25-1.x86_64.rpm

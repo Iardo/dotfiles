@@ -1,0 +1,4 @@
+download:
+  url: https://github.com/Matars/gitfetch/releases/download/{version}/gitfetch-linux-x86_64
+  version: "v1.4.0"
+  dest: ~/.local/bin/gitfetch

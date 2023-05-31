@@ -1,0 +1,2 @@
+package:
+  fedora: [virt-install, virt-manager]

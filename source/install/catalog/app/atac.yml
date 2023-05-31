@@ -1,0 +1,5 @@
+download:
+  url: https://github.com/Julien-cpsn/ATAC/releases/download/{version}/atac-{version}-x86_64-unknown-linux-gnu.tar.gz
+  version: "v0.24.0"
+  dest: ~/.local/bin/atac
+  extract: atac

@@ -1,0 +1,4 @@
+links:
+  gtk.css: ~/.config/gtk-3.0/gtk.css
+  settings.ini: ~/.config/gtk-3.0/settings.ini
+  settings-gtk4.ini: ~/.config/gtk-4.0/settings.ini

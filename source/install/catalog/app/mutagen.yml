@@ -1,0 +1,16 @@
+requires: [app/ssh-agent]
+
+download:
+  url: https://github.com/mutagen-io/mutagen/releases/download/v{version}/mutagen_linux_amd64_v{version}.tar.gz
+  version: "0.18.1"
+  dest: ~/.local/mutagen/{version}
+  unpack: true
+  strip: 0
+  bin: [mutagen]
+
+links:
+  mutagen.service: ~/.config/systemd/user/mutagen.service
+
+setup:
+  creates: ~/.config/systemd/user/default.target.wants/mutagen.service
+  command: mkdir -p ~/.config/systemd/user/default.target.wants && ln -s ~/.config/systemd/user/mutagen.service ~/.config/systemd/user/default.target.wants/mutagen.service

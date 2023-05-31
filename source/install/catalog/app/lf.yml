@@ -1,0 +1,15 @@
+source:
+  git: https://github.com/gokcehan/lf.git
+  version: r42
+  prefix: ~/.local/lf/{version}
+  creates: bin/lf
+  bin: [bin/lf]
+  depends:
+    fedora: [git, golang]
+  build:
+    - env CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o lf .
+  install:
+    - install -Dm755 lf {prefix}/bin/lf
+
+links:
+  .: ~/.config/lf

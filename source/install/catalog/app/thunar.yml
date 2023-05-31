@@ -1,0 +1,9 @@
+package:
+  fedora: Thunar
+
+links:
+  uca.xml: ~/.config/Thunar/uca.xml
+
+seeds:
+  accels.scm: ~/.config/Thunar/accels.scm
+  bookmarks: ~/.config/gtk-3.0/bookmarks

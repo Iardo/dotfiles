@@ -1,0 +1,10 @@
+import sys
+from typing import Callable
+
+YES = ("y", "yes", "s", "si", "sí")
+
+
+def confirm(question: str, ask: Callable[[str], str] = input, interactive: Callable[[], bool] = sys.stdin.isatty) -> bool:
+    if not interactive():
+        return False
+    return ask(f"{question} [y/N] ").strip().lower() in YES

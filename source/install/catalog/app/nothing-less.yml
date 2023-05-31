@@ -1,0 +1,11 @@
+source:
+  git: https://github.com/mpryor/nothing-less.git
+  version: "1.17.0"
+  prefix: ~/.local/nothing-less/{version}
+  creates: bin/nless
+  bin: [bin/nless]
+  depends:
+    fedora: [git, python3]
+  install:
+    - python3 -m venv {prefix}
+    - '{prefix}/bin/pip install --quiet .'

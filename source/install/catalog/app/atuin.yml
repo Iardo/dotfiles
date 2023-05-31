@@ -1,0 +1,5 @@
+package:
+  fedora: atuin
+
+links:
+  config.toml: ~/.config/atuin/config.toml

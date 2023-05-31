@@ -1,0 +1,14 @@
+{
+  "add function body": {
+    "description": "creates the body of a empty function definition",
+    "prefix": [
+      "((",
+      "f("
+    ],
+    "body": [
+      "($0){",
+      "  $1",
+      "};",
+    ],
+  }
+}

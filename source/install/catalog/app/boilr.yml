@@ -1,0 +1,5 @@
+download:
+  url: https://github.com/tmrts/boilr/releases/download/{version}/boilr-{version}-linux_amd64.tgz
+  version: "0.3.0"
+  dest: ~/.local/bin/boilr
+  extract: boilr

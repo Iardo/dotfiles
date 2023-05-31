@@ -1,0 +1,27 @@
+{
+  "add regular function definition": {
+    "description": "genera una nueva función",
+    "prefix": "fun",
+    "body": [
+      "function $1($2){",
+      "   $0",
+      "}"
+    ],
+  },
+  "add arrow function definition": {
+    "description": "genera una nueva función de flecha",
+    "prefix": "funa",
+    "body": [
+      "($1) => {",
+      "   $0",
+      "}"
+    ],
+  },
+  "add a console.log": {
+    "description": "imprime un mensaje por consola",
+    "prefix": "clog",
+    "body": [
+      "console.log($1);$0",
+    ],
+  }
+}

@@ -1,0 +1,6 @@
+requires: [dev/php]
+
+download:
+  url: https://github.com/pantheon-systems/terminus/releases/download/{version}/terminus.phar
+  version: "4.3.5"
+  dest: ~/.local/bin/terminus

@@ -1,0 +1,5 @@
+download:
+  url: https://github.com/davidde/git/archive/{version}.tar.gz
+  version: "4fd60fc8ebfd2716b359862562ad2e32efba69c5"
+  dest: ~/.local/share/zsh/plugins/zsh-git
+  unpack: true

@@ -1,0 +1,5 @@
+package:
+  fedora: readline
+
+links:
+  .inputrc: ~/.inputrc

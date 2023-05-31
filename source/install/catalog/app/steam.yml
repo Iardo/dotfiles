@@ -1,0 +1,5 @@
+package:
+  fedora: steam
+
+repo:
+  fedora: [rpmfusion-free, rpmfusion-nonfree]

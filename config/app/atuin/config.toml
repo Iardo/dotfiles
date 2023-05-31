@@ -1,0 +1,7 @@
+auto_sync = false
+update_check = false
+store_failed = false
+history_filter = [
+  "^[A-Za-z0-9]{24,}$",
+  "--machine-token",
+]

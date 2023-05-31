@@ -1,0 +1,11 @@
+source:
+  git: https://github.com/mikf/gallery-dl.git
+  version: v1.32.21
+  prefix: ~/.local/gallery-dl/{version}
+  creates: bin/gallery-dl
+  bin: [bin/gallery-dl]
+  depends:
+    fedora: [git, python3]
+  install:
+    - python3 -m venv {prefix}
+    - '{prefix}/bin/pip install --quiet .'

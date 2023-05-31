@@ -1,0 +1,5 @@
+download:
+  url: https://github.com/bytecodealliance/wasmtime/releases/download/{version}/wasmtime-{version}-x86_64-linux.tar.xz
+  version: "v51.0.0"
+  dest: ~/.local/bin/wasmtime
+  extract: wasmtime-{version}-x86_64-linux/wasmtime
