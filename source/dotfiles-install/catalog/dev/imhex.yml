@@ -1,0 +1,8 @@
+gnu:
+  package:
+    fedora: imhex
+
+
+win:
+  package:
+    windows: WerWolv.ImHex

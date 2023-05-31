@@ -1,0 +1,12 @@
+# The last stable release, version 2 is still an alpha.
+# The download of the winget package is gone, so it comes from GitHub.
+win:
+  download:
+    url: https://github.com/spacedriveapp/spacedrive/releases/download/{version}/Spacedrive-windows-x86_64.msi
+    version: "0.4.3"
+    sha256: 0238532f899fdd152e15508aa72f512c3b41faf58be7600a625737fcfce999e8
+    dest: C:/Toolchain/spacedrive/{version}/spacedrive.msi
+    args:
+      - /qn
+      - /norestart
+    creates: C:/Program Files/Spacedrive/sd-desktop.exe

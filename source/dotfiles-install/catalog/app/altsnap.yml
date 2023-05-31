@@ -1,0 +1,7 @@
+# Moves and resizes windows by dragging them with Win, like floating_modifier of i3.
+win:
+  package:
+    windows: [AltSnap.AltSnap]
+
+  links:
+    AltSnap.ini: ~/AppData/Roaming/AltSnap/AltSnap.ini

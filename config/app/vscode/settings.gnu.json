@@ -1,0 +1,19 @@
+// -*- mode: jsonc -*-
+{
+  "claudeCode.claudeProcessWrapper": "/home/iardo/works/iardo/software/gitrepo/dotfiles/static/scripts/claude-wrapper.py",
+  "terminal.integrated.defaultProfile.linux": "zsh",
+  "terminal.integrated.profiles.linux": {
+    "bash": {
+      "args": [
+        "-i"
+      ],
+      "icon": "terminal-bash",
+      "path": "bash"
+    },
+    "zsh": {
+      "args": [ ],
+      "path": "zsh"
+    },
+  },
+  "window.zoomLevel": 1
+}

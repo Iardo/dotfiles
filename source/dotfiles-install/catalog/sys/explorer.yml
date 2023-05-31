@@ -1,0 +1,9 @@
+# Explorer shows the hidden files and the extensions, it restarts to read them.
+win:
+  setup:
+    unless: >-
+      $a = Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced';
+      exit [int](-not ($a.Hidden -eq 1 -and $a.HideFileExt -eq 0))
+    command: >-
+      reg import '{repo}/static/registers/explorer-hidden-files-enable.reg';
+      Stop-Process -Name explorer -Force

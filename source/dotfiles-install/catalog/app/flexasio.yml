@@ -1,0 +1,3 @@
+win:
+  package:
+    windows: dechamps.FlexASIO

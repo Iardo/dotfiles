@@ -1,0 +1,12 @@
+win:
+  download:
+    url: https://hddscan.com/download/HDDScan.zip
+    version: "4.1"
+    sha256: 8f392fc0c2dbb5b75848b7f791c105da28d5f1260e3d324b2f9ea9c72122657c
+    dest: C:/Program Files/HDDScan/{version}
+    strip: 0
+    unpack: true
+    bin:
+      - HDDScan.exe
+    shortcuts:
+      HDDScan: HDDScan.exe

@@ -1,0 +1,8 @@
+# The agent of Komodo, the version must match the Core.
+mac:
+  requires: [sys/openssl]
+
+  download:
+    url: https://github.com/moghtech/komodo/releases/download/{version}/periphery-apple
+    version: "v2.3.2"
+    dest: ~/.local/bin/periphery

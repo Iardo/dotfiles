@@ -1,0 +1,103 @@
+# The same as the bar of zebar, see config/app/zebar/bar.win.
+# It is at the bottom while both are compared.
+watch_config: true
+watch_stylesheet: true
+bars:
+  primary-bar:
+    enabled: true
+    screens: ["*"]
+    class_name: "yasb-bar"
+    alignment:
+      position: "bottom"
+    blur_effect:
+      enabled: false
+    window_flags:
+      # Without it something translucent stays above and dims the bar.
+      always_on_top: true
+      hide_on_fullscreen: true
+      windows_app_bar: true
+    dimensions:
+      width: "100%"
+      height: 19
+    padding:
+      top: 0
+      left: 0
+      bottom: 0
+      right: 0
+    widgets:
+      left: ["glazewm_workspaces", "glazewm_binding_mode"]
+      center: []
+      right: ["network", "disk_c", "disk_e", "disk_g", "cpu", "memory", "clock", "systray"]
+widgets:
+  clock:
+    type: "yasb.clock.ClockWidget"
+    options:
+      label: "{%Y-%m-%d %I:%M %p} |"
+      label_alt: "{%Y-%m-%d %I:%M %p} |"
+      locale: "en_US"
+      tooltip: false
+      callbacks:
+        on_left: "do_nothing"
+        on_right: "do_nothing"
+  cpu:
+    type: "yasb.cpu.CpuWidget"
+    options:
+      label: "CPU: {info[percent][total]}% |"
+      label_alt: "CPU: {info[percent][total]}% |"
+      hide_decimal: true
+  disk_c:
+    type: "yasb.disk.DiskWidget"
+    options:
+      label: "C: {space[free][gb]} |"
+      label_alt: "C: {space[free][gb]} |"
+      volume_label: "C"
+      update_interval: 60
+  disk_e:
+    type: "yasb.disk.DiskWidget"
+    options:
+      label: "E: {space[free][gb]} |"
+      label_alt: "E: {space[free][gb]} |"
+      volume_label: "E"
+      update_interval: 60
+  disk_g:
+    type: "yasb.disk.DiskWidget"
+    options:
+      label: "G: {space[free][gb]} |"
+      label_alt: "G: {space[free][gb]} |"
+      volume_label: "G"
+      update_interval: 60
+  glazewm_binding_mode:
+    type: "glazewm.binding_mode.GlazewmBindingModeWidget"
+    options:
+      label: "{binding_mode}"
+      label_alt: "{binding_mode}"
+      hide_if_no_active: true
+      default_icon: ""
+  glazewm_workspaces:
+    type: "glazewm.workspaces.GlazewmWorkspacesWidget"
+    options:
+      offline_label: ""
+      hide_if_offline: true
+  memory:
+    type: "yasb.memory.MemoryWidget"
+    options:
+      label: "RAM: {virtual_mem_avail}iB |"
+      label_alt: "RAM: {virtual_mem_avail}iB |"
+  network:
+    type: "yasb.custom.CustomWidget"
+    options:
+      label: "E: {data} Mbit/s <span class='separator'>|</span>"
+      class_name: "network"
+      label_placeholder: ""
+      exec_options:
+        run_cmd: "powershell -NoProfile -Command \"(Get-NetAdapter -Physical | Where-Object Status -eq Up | Select-Object -First 1).Speed / 1e6\""
+        run_interval: 60000
+        return_format: "string"
+  systray:
+    type: "yasb.systray.SystrayWidget"
+    options:
+      icon_size: 16
+      show_unpinned: true
+      show_unpinned_button: false
+      hide_icons: ["QuickLook", "SecurityHealthSystray", "yasb"]
+      show_volume: true

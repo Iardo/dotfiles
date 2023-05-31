@@ -1,0 +1,5 @@
+# The focus follows the mouse, like i3, komorebi starts it.
+# Free for personal use only, not for work.
+win:
+  package:
+    windows: [LGUG2Z.masir]

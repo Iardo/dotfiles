@@ -1,0 +1,8 @@
+gnu:
+  package:
+    fedora: python3-dnf-plugin-versionlock
+
+
+win:
+  package:
+    windows: Python.PythonInstallManager

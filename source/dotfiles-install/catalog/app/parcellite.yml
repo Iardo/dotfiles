@@ -1,0 +1,6 @@
+gnu:
+  package:
+    fedora: parcellite
+
+  seeds:
+    parcelliterc: ~/.config/parcellite/parcelliterc

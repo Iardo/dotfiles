@@ -1,0 +1,26 @@
+# The Mac mini, an Apple Silicon server managed by Komodo, macmini.md has the manual steps.
+machine_name: iardo-macmini
+machine_label: iardo-macmini
+platform: mac
+distribution: macos
+
+apps:
+  - bash
+  - mole
+  - periphery
+
+dev:
+  - colima
+  - docker
+
+etc:
+  - src: config/app/colima/dev.colima.plist
+    dest: /Library/LaunchDaemons/dev.colima.plist
+    on_change: colima
+  - src: config/app/periphery/dev.komodo.periphery.plist
+    dest: /Library/LaunchDaemons/dev.komodo.periphery.plist
+    on_change: periphery
+
+hooks:
+  colima: sh -c 'launchctl bootout system/dev.colima 2>/dev/null; sleep 3; launchctl bootstrap system /Library/LaunchDaemons/dev.colima.plist'
+  periphery: sh -c 'launchctl bootout system/dev.komodo.periphery 2>/dev/null; sleep 3; launchctl bootstrap system /Library/LaunchDaemons/dev.komodo.periphery.plist'

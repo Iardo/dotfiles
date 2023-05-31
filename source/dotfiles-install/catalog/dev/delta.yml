@@ -1,0 +1,8 @@
+gnu:
+  package:
+    fedora: git-delta
+
+
+win:
+  package:
+    windows: dandavison.delta

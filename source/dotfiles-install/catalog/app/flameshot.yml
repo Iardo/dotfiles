@@ -1,0 +1,29 @@
+gnu:
+  package:
+    fedora: flameshot
+
+  seeds:
+    flameshot.ini: ~/.config/flameshot/flameshot.ini
+
+
+win:
+  package:
+    windows: Flameshot.Flameshot
+
+  links:
+    hotkey.py: ~/.config/flameshot/hotkey.py
+
+  seeds:
+    flameshot.win.ini: ~/AppData/Roaming/flameshot/flameshot.ini
+
+  # It opens at login, and hotkey.py gives it Win+Shift+S while it runs.
+  # Print Screen is taken from the Snipping Tool, Flameshot needs it.
+  setup:
+    creates: ~/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup/flameshot-hotkey.lnk
+    command: >-
+      Set-ItemProperty 'HKCU:/Software/Microsoft/Windows/CurrentVersion/Run' Flameshot "$env:ProgramFiles\Flameshot\bin\flameshot.exe";
+      $s = (New-Object -ComObject WScript.Shell).CreateShortcut("$env:APPDATA/Microsoft/Windows/Start Menu/Programs/Startup/flameshot-hotkey.lnk");
+      $s.TargetPath = (Get-Command pythonw).Source;
+      $s.Arguments = "`"$HOME/.config/flameshot/hotkey.py`"";
+      $s.Save();
+      Set-ItemProperty 'HKCU:/Control Panel/Keyboard' PrintScreenKeyForSnippingEnabled 0 -Type DWord

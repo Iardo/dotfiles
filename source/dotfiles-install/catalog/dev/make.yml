@@ -1,0 +1,8 @@
+gnu:
+  package:
+    fedora: make
+
+
+win:
+  package:
+    windows: ezwinports.make

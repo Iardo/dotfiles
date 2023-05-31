@@ -1,0 +1,24 @@
+gnu:
+  requires: [app/gnome-keyring]
+
+  package:
+    fedora: [gcr, openssh-clients]
+
+  setup:
+    creates: ~/.config/systemd/user/sockets.target.wants/gcr-ssh-agent.socket
+    command: mkdir -p ~/.config/systemd/user/sockets.target.wants && ln -s /usr/lib/systemd/user/gcr-ssh-agent.socket ~/.config/systemd/user/sockets.target.wants/gcr-ssh-agent.socket
+
+
+# Git for Windows ships its own ssh, which does not talk to the agent of Windows,
+# so git is told to use the one of Windows.
+#
+# The agent keeps a key across restarts, run ssh-add on it once.
+win:
+  setup:
+    creates: ~/.local/share/dotfiles/ssh-agent
+    command: >-
+      if ((Get-Service ssh-agent).StartType -ne 'Automatic' -or (Get-Service ssh-agent).Status -ne 'Running') {
+      Start-Process powershell -Verb RunAs -Wait -ArgumentList '-NoProfile -Command "Set-Service ssh-agent -StartupType Automatic; Start-Service ssh-agent"' };
+      [Environment]::SetEnvironmentVariable('GIT_SSH', "$env:SystemRoot/System32/OpenSSH/ssh.exe", 'User');
+      New-Item -ItemType Directory -Force "$HOME/.local/share/dotfiles" | Out-Null;
+      New-Item -ItemType File -Force "$HOME/.local/share/dotfiles/ssh-agent" | Out-Null

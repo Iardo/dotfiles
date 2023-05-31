@@ -1,0 +1,14 @@
+gnu:
+  package:
+    fedora: fzf
+
+
+win:
+  download:
+    url: https://github.com/junegunn/fzf/releases/download/v{version}/fzf-{version}-windows_amd64.zip
+    version: "0.76.0"
+    sha256: 5d6a8aa923a912ca29e06e954387f7fae12db33e65d8b3600e370c2657763c42
+    dest: C:/Toolchain/fzf/{version}
+    unpack: true
+    strip: 0
+    bin: [fzf.exe]

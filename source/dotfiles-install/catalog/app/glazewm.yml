@@ -1,0 +1,7 @@
+# A tiling window manager like i3, no host uses it, komorebi took its place.
+win:
+  package:
+    windows: glzr-io.glazewm
+
+  links:
+    config.win.yaml: ~/.glzr/glazewm/config.yaml

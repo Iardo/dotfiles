@@ -1,0 +1,8 @@
+gnu:
+  package:
+    fedora: gdb
+
+
+win:
+  package:
+    windows: BrechtSanders.WinLibs.POSIX.UCRT

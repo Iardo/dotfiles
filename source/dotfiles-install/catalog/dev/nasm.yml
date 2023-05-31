@@ -1,0 +1,10 @@
+gnu:
+  package:
+    fedora: nasm
+
+
+win:
+  package:
+    windows:
+      name: NASM.NASM
+      creates: C:/Program Files/NASM/nasm.exe

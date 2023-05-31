@@ -1,0 +1,5 @@
+gnu:
+  requires: [app/wine]
+
+  package:
+    fedora: bottles

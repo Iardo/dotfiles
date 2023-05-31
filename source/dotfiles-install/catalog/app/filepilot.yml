@@ -1,0 +1,11 @@
+win:
+  package:
+    windows: Voidstar.FilePilot
+
+  # The portable package of winget adds nothing to the start menu.
+  setup:
+    creates: ~/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/File Pilot.lnk
+    command: >-
+      $s = (New-Object -ComObject WScript.Shell).CreateShortcut("$env:APPDATA/Microsoft/Windows/Start Menu/Programs/File Pilot.lnk");
+      $s.TargetPath = @((Get-Item "$env:LOCALAPPDATA/Microsoft/WinGet/Links/FPilot.exe").Target)[0];
+      $s.Save()

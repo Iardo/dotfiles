@@ -1,0 +1,13 @@
+# The command is vigil. Its launcher keeps the path of its Python, so a copy works.
+win:
+  requires: [dev/python3]
+
+  setup:
+    creates: ~/.local/bin/vigil.exe
+    command: >-
+      $venv = 'C:/Toolchain/vigil-tui/1.0.0';
+      python -m venv $venv;
+      & "$venv/Scripts/pip.exe" install https://github.com/GIN-SYSTEMS/vigil-tui/archive/refs/tags/v1.0.0.tar.gz wmi pywin32;
+      if ($LASTEXITCODE) { exit $LASTEXITCODE };
+      New-Item -ItemType Directory -Force "$HOME/.local/bin" | Out-Null;
+      Copy-Item "$venv/Scripts/vigil.exe" "$HOME/.local/bin"

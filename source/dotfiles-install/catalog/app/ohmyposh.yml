@@ -1,0 +1,14 @@
+gnu:
+  package:
+    fedora: oh-my-posh
+
+  links:
+    .: ~/.config/ohmyposh
+
+
+win:
+  package:
+    windows: JanDeDobbeleer.OhMyPosh
+
+  links:
+    .: ~/.config/ohmyposh

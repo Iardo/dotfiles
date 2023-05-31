@@ -1,0 +1,13 @@
+win:
+  download:
+    url: https://github.com/xupefei/Locale-Emulator/releases/download/v{version}/Locale.Emulator.{version}.zip
+    version: "2.5.0.1"
+    sha256: 808ff584426d52cc775ad6406da00622f454be95bd4c8fbca42eef4b7235ad5c
+    dest: C:/Program Files/Locale Emulator/{version}
+    writable: ["."]
+    strip: 0
+    unpack: true
+    bin:
+      - LEGUI.exe
+    shortcuts:
+      Locale Emulator: LEGUI.exe

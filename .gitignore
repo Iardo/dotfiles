@@ -1,0 +1,30 @@
+# include folders:
+# ignored folders:
+__pycache__/
+.claude
+.roo
+.vs
+
+# --------------------
+# include files:
+!.gitkeep
+
+# ignored files:
+!.env.example
+.cache/
+.ds_store
+.env
+.env.*
+.uuid
+*.key
+*.keystore
+*.p12
+*.pem
+/.llms/env.md
+/.llms/mem.md
+/.llms/plans
+/.llms/specs
+/.llms/temps
+/CLAUDE.md
+id_ed25519*
+id_rsa*

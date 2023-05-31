@@ -1,0 +1,36 @@
+# What only Windows has, the rest is in alacritty.toml.
+[general]
+import = ["~/AppData/Roaming/alacritty/common.toml"]
+
+
+# Font
+# --------------------
+# Windows scales it up, so it is smaller than on Linux.
+[font]
+size = 14
+
+# Only the Nerd font has the icons, italic keeps the original face.
+[font.normal]
+family = "Iosevka Custom Nerdfont"
+
+[font.bold]
+family = "Iosevka Custom Nerdfont"
+style = "Regular"
+
+[font.italic]
+family = "Iosevka Custom"
+style = "Italic"
+
+
+# Window
+# --------------------
+[window.dimensions]
+columns = 120
+lines = 30
+
+
+# Shell
+# --------------------
+[terminal.shell]
+program = "pwsh.exe"
+args = ["-NoLogo", "-NoProfileLoadTime", "-WorkingDirectory", "~"]

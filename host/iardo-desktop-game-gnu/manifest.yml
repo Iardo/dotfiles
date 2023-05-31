@@ -1,0 +1,281 @@
+machine_name: iardo-desktop
+machine_label: iardo-desktop
+platform: gnu
+distribution: fedora
+shell: zsh
+
+apps:
+  - adw-gtk3
+  - alacritty
+  - alttab
+  - asciinema
+  - atuin
+  - await
+  - balena-etcher
+  - bash
+  - bat
+  - blender
+  - blueman
+  - btop
+  - chkbit
+  - choose
+  - clog-cli
+  - comfyui
+  - coolercontrol
+  - curl
+  - discord
+  - dmenu
+  - duf
+  - dunst
+  - dust
+  - dyff
+  - eza
+  - f2
+  - fastfetch
+  - fd
+  - feh
+  - ffmpeg
+  - firefox
+  - flameshot
+  - flatpak
+  - fontconfig
+  - fonts
+  - freecad
+  - fzf
+  - galendae
+  - gallery-dl
+  - git
+  - gitfetch
+  - glow
+  - google-chrome
+  - gparted
+  - gping
+  - gtk
+  - has
+  - helm
+  - hushlogin
+  - i3
+  - i3status
+  - imv
+  - lf
+  - lite-xl
+  - lowcharts
+  - lxpolkit
+  - ly
+  - mdcat
+  - mpv
+  - mumble
+  - mutagen
+  - navi
+  - nothing-less
+  - nvim
+  - ohmyposh
+  - onlyoffice
+  - openlogi
+  - openvpn
+  - papirus
+  - parcellite
+  - parted
+  - pastel
+  - picom
+  - plocate
+  - pm
+  - portal
+  - qalculate-gtk
+  - rare
+  - rclone
+  - readline
+  - rsync
+  - rustnet
+  - samba
+  - sd
+  - ssh-agent
+  - superfile
+  - tar
+  - tealdeer
+  - thunar
+  - tock
+  - up
+  - updo
+  - upterm
+  - vhs
+  - vim
+  - vscode
+  - xdg
+  - xorg
+  - xrandr
+  - xset
+  - xwininfo
+  - yank
+  - yt-dlp
+  - zathura
+  - zellij
+  - zrok
+  - zsh
+
+hw:
+  - amd-gpu-firmware
+  - amd-ucode-firmware
+  - atheros-firmware
+  - bluez-cups
+  - brcmfmac-firmware
+  - cirrus-audio-firmware
+  - intel
+  - intel-audio-firmware
+  - intel-gpu-firmware
+  - intel-vsc-firmware
+  - iwlbluetooth-firmware
+  - iwlegacy-firmware
+  - iwlwifi-dvm-firmware
+  - iwlwifi-mld-firmware
+  - iwlwifi-mvm-firmware
+  - libertas-firmware
+  - mesa
+  - mt7xxx-firmware
+  - nvidia
+  - nvidia-gpu-firmware
+  - nxpwireless-firmware
+  - qcom-wwan-firmware
+  - realtek-firmware
+  - tiwilink-firmware
+  - wireless-regdb
+  - xorg-x11-drv-nvidia
+
+sys:
+  - cryptsetup
+  - dnf5
+  - dracut-config-rescue
+  - gstreamer
+  - kernel
+  - packagekit
+  - pipewire
+  - selinux
+  - systemd
+  - util-linux
+
+dev:
+  - android-studio
+  - atac
+  - bruno
+  - cgasm
+  - claude-code
+  - copier
+  - cpp
+  - cuda
+  - curlie
+  - cutter
+  - dasel
+  - dbeaver
+  - ddev
+  - delta
+  - deno
+  - direnv
+  - docker
+  - dxc
+  - elixir
+  - erlang
+  - flutter
+  - fx
+  - gdb-dashboard
+  - gh
+  - ghidra
+  - glsl
+  - godot
+  - golang
+  - guestfs-tools
+  - httpie
+  - iaito
+  - imhex
+  - jq
+  - julia
+  - just
+  - lazygit
+  - libvirt
+  - llvm
+  - lorax
+  - love
+  - lua
+  - mq
+  - mycli
+  - nasm
+  - npm
+  - ocaml
+  - odin
+  - opencode
+  - opengl
+  - openjdk
+  - pgcli
+  - php
+  - python3
+  - qemu
+  - radare2
+  - rainfrog
+  - reflex
+  - rizin
+  - roc
+  - rust
+  - sbcl
+  - scc
+  - shellspec
+  - sourcegit
+  - tar
+  - terminus
+  - typst
+  - unzip
+  - uv
+  - virt-manager
+  - virt-viewer
+  - vulkan
+  - webassembly
+  - xdebug
+  - xorriso
+  - xq
+  - yq
+  - zig
+  - zoekt
+
+npm:
+  - fkill-cli
+  - neoss
+  - pageres-cli
+  - playwright
+  - pnpm
+  - serve
+  - yarn
+
+ignore:
+  - kmod-nvidia-*
+
+etc:
+  - path: dconf/db/local.d/00-dotfiles
+    on_change: dconf
+  - path: docker
+    on_change: docker
+  - path: dracut.conf.d
+    on_change: dracut
+  - src: host/iardo-desktop-game-gnu/etc/i3-bar.conf
+    dest: /etc/i3-bar.conf
+  - path: ly
+  - path: php.d
+  - path: smartmontools
+  - path: sysctl.d
+    on_change: sysctl
+  - path: systemd/coredump.conf
+  - path: systemd/system/fbcon-cursor.service
+    on_change: fbcon
+  - path: locale.conf
+  - src: host/iardo-desktop-game-gnu/etc/vconsole.conf
+    dest: /etc/vconsole.conf
+    on_change: vconsole
+  - src: static/font/zap-vga32-ext.psf
+    dest: /usr/lib/kbd/consolefonts/zap-vga32-ext.psf
+    on_change: vconsole
+
+hooks:
+  dconf: dconf update
+  docker: systemctl restart docker
+  dracut: "sh -c 'akmods --force; dracut --force'"
+  # The unit waits for the login on tty1, which waits for the first boot to end, so waiting for the start would never return.
+  fbcon: sh -c 'systemctl daemon-reload; systemctl enable fbcon-cursor.service; systemctl --no-block start fbcon-cursor.service'
+  sysctl: sysctl --system
+  vconsole: systemctl restart systemd-vconsole-setup.service

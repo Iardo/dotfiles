@@ -1,0 +1,11 @@
+gnu:
+  download:
+    url: https://github.com/anomalyco/opencode/releases/download/{version}/opencode-linux-x64.tar.gz
+    version: "v1.19.6"
+    dest: ~/.local/bin/opencode
+    extract: opencode
+
+
+win:
+  package:
+    windows: Anomaly.OpenCode

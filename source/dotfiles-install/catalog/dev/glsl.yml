@@ -1,0 +1,8 @@
+gnu:
+  package:
+    fedora: [glslang, glslc]
+
+
+win:
+  package:
+    windows: KhronosGroup.VulkanSDK

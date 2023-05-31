@@ -1,0 +1,9 @@
+win:
+  download:
+    url: https://github.com/LizardByte/Sunshine/releases/download/v{version}/Sunshine-Windows-AMD64-lite.zip
+    version: "2026.914.233613"
+    sha256: 233008e46f4c0e501a586cbfd6c4fd4a4c0d414a0b5fc7f13c070eb92ec3824b
+    dest: C:/Program Files/Sunshine/{version}
+    writable: [config]
+    unpack: true
+    bin: [sunshine.exe]

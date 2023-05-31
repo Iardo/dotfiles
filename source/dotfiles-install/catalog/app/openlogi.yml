@@ -1,0 +1,9 @@
+gnu:
+  package:
+    fedora:
+      name: openlogi
+      url: https://github.com/AprilNEA/OpenLogi/releases/download/v0.9.0/openlogi-v0.9.0-linux-amd64.rpm
+
+  setup:
+    creates: ~/.config/systemd/user/graphical-session.target.wants/openlogi-agent.service
+    command: mkdir -p ~/.config/systemd/user/graphical-session.target.wants && ln -s /usr/lib/systemd/user/openlogi-agent.service ~/.config/systemd/user/graphical-session.target.wants/openlogi-agent.service

@@ -1,0 +1,11 @@
+gnu:
+  package:
+    fedora:
+      name: dbeaver-ce
+      url: https://github.com/dbeaver/dbeaver/releases/download/26.3.0/dbeaver-ce-26.3.0-linux-x86_64.rpm
+
+  links:
+    dbeaver.sh: ~/.local/bin/dbeaver
+
+  seeds:
+    org.eclipse.ui.workbench.prefs: ~/.local/share/DBeaverData/workspace6/.metadata/.plugins/org.eclipse.core.runtime/.settings/org.eclipse.ui.workbench.prefs

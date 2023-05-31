@@ -1,0 +1,3 @@
+gnu:
+  package:
+    fedora: [ocaml, ocaml-dune, opam]

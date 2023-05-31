@@ -1,0 +1,8 @@
+gnu:
+  package:
+    fedora: ripgrep
+
+
+win:
+  package:
+    windows: BurntSushi.ripgrep.MSVC

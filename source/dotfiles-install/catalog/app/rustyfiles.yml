@@ -1,0 +1,11 @@
+# Defender flags the unsigned installer as Trojan:Win32/Malgent, its author says it is a false positive.
+# It updates itself after the install.
+win:
+  download:
+    url: https://github.com/gelenmedya/rustyfiles/releases/download/v{version}/rustyfiles-win-Setup.exe
+    version: "1.3.4"
+    sha256: 7b60e9d93cbb65c26e411093ea98f3334214f4dd8e1dba09cc8efd677b7600e9
+    dest: C:/Toolchain/rustyfiles/{version}/rustyfiles-setup.exe
+    args:
+      - --silent
+    creates: ~/AppData/Local/rustyfiles/current/rustyfiles.exe

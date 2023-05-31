@@ -1,0 +1,21 @@
+requires: [dev/delta]
+
+gnu:
+  package:
+    fedora: git
+
+  links:
+    .gitconfig: ~/.gitconfig
+    .gitconfig_iarz: ~/.gitconfig_iarz
+    .gitconfig_rootstack: ~/.gitconfig_rootstack
+    .gitignore_global: ~/.gitignore_global
+
+win:
+  package:
+    windows: Git.Git
+
+  links:
+    .gitconfig: ~/.gitconfig
+    .gitconfig_iarz: ~/.gitconfig_iarz
+    .gitconfig_rootstack: ~/.gitconfig_rootstack
+    .gitignore_global: ~/.gitignore_global

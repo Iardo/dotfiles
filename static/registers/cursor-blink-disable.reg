@@ -1,0 +1,5 @@
+Windows Registry Editor Version 5.00
+
+; No caret blinks anywhere in Windows, sign out to apply it.
+[HKEY_CURRENT_USER\Control Panel\Desktop]
+"CursorBlinkRate"="-1"

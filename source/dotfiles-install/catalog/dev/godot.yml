@@ -1,0 +1,10 @@
+gnu:
+  package:
+    fedora:
+      name: godot
+      weak_deps: false
+
+
+win:
+  package:
+    windows: GodotEngine.GodotEngine

@@ -1,0 +1,21 @@
+# The start menu searches only this machine, without web results, files or history.
+# Stopping the index takes the files out of the menu, searching in Explorer gets slower.
+win:
+  setup:
+    unless: >-
+      $v = 'HKCU:\Software\Microsoft\Windows\CurrentVersion';
+      exit [int](-not (
+      (Get-ItemProperty 'HKCU:\Software\Policies\Microsoft\Windows\Explorer').DisableSearchBoxSuggestions -eq 1 -and
+      (Get-ItemProperty "$v\Explorer").ShowRecent -eq 0 -and
+      (Get-ItemProperty "$v\Explorer").ShowFrequent -eq 0 -and
+      (Get-ItemProperty "$v\Explorer").ShowRecommendations -eq 0 -and
+      (Get-ItemProperty "$v\Explorer").ShowCloudFilesInQuickAccess -eq 0 -and
+      (Get-ItemProperty "$v\Explorer\Advanced").Start_TrackDocs -eq 0 -and
+      (Get-ItemProperty "$v\SearchSettings").IsDeviceSearchHistoryEnabled -eq 0 -and
+      (Get-Service WSearch).StartType -eq 'Disabled'))
+    command: >-
+      Start-Process powershell -Verb RunAs -Wait -ArgumentList '-NoProfile', '-Command',
+      "reg import '{repo}/static/registers/search-web-disable.reg';
+      reg import '{repo}/static/registers/history-disable.reg';
+      Set-Service WSearch -StartupType Disabled; Stop-Service WSearch -Force;
+      Stop-Process -Name SearchHost -Force -ErrorAction SilentlyContinue"

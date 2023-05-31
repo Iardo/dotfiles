@@ -1,0 +1,15 @@
+win:
+  package:
+    windows: LibreHardwareMonitor.LibreHardwareMonitor
+
+  links:
+    tray.py: ~/.config/librehardwaremonitor/tray.py
+
+  # The bar opens its window with this task, it has no trigger.
+  setup:
+    creates: C:/Windows/System32/Tasks/LibreHardwareMonitorTray
+    command: >-
+      $register = 'Register-ScheduledTask -Force -TaskName LibreHardwareMonitorTray
+      -Action (New-ScheduledTaskAction -Execute (Get-Command pythonw).Source -Argument "$HOME/.config/librehardwaremonitor/tray.py")
+      -Principal (New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive -RunLevel Highest)';
+      Start-Process powershell -Verb RunAs -Wait -ArgumentList '-NoProfile', '-Command', $register

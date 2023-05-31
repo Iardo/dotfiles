@@ -1,0 +1,35 @@
+{
+  "$schema": "https://github.com/glzr-io/zebar/raw/v3.3.1/resources/zpack-schema.json",
+  "name": "dotfiles",
+  "version": "1.0.0",
+  "description": "The top bar, with the look of the i3 bar.",
+  "tags": ["topbar"],
+  "previewImages": [],
+  "repositoryUrl": "",
+  "widgets": [
+    {
+      "name": "bar",
+      "htmlPath": "./bar.html",
+      "zOrder": "normal",
+      "shownInTaskbar": false,
+      "focused": false,
+      "resizable": false,
+      "transparent": false,
+      "includeFiles": ["*.html", "*.css", "*.js"],
+      "caching": { "defaultDuration": 604800, "rules": [] },
+      "privileges": { "shellCommands": [{ "program": "komorebic.exe", "argsRegex": "^focus-workspace \\d$" }, { "program": "explorer.exe", "argsRegex": "^(com\\.epicgames\\.launcher://store|steam://open/main|windowsdefender:|ms-settings:(bluetooth|sound))$" }, { "program": "schtasks.exe", "argsRegex": "^/run /tn LibreHardwareMonitorTray$" }] },
+      "presets": [
+        {
+          "name": "default",
+          "anchor": "top_left",
+          "offsetX": "0px",
+          "offsetY": "0px",
+          "width": "100%",
+          "height": "2.2223%",
+          "monitorSelection": { "type": "all" },
+          "dockToEdge": { "enabled": true, "edge": "top", "windowMargin": "0px" }
+        }
+      ]
+    }
+  ]
+}

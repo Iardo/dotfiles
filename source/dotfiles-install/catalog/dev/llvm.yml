@@ -1,0 +1,13 @@
+gnu:
+  package:
+    fedora: llvm
+
+
+win:
+  download:
+    url: https://github.com/llvm/llvm-project/releases/download/llvmorg-{version}/clang+llvm-{version}-x86_64-pc-windows-msvc.tar.xz
+    version: "23.1.7"
+    sha256: 3e54d03209f260e806a303304766ce1c8451b931f846fbfb94938416c632eac0
+    dest: C:/Toolchain/llvm/{version}
+    unpack: true
+    bin: [bin/clang.exe]

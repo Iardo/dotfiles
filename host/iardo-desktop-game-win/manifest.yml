@@ -1,0 +1,144 @@
+machine_name: iardo-desktop-game
+machine_label: iardo-desktop-game-win
+platform: win
+distribution: windows
+
+apps:
+  - alacritty
+  - altsnap
+  - atuin
+  - audacity
+  - bitwig-studio
+  - blender
+  - btop
+  - clip-studio-paint
+  - comfyui
+  - cpu-z
+  - crystaldiskinfo
+  - desktops
+  - discord
+  - dmenu
+  - epic-games-launcher
+  - explorer-plus-plus
+  - fastcopy
+  - fastfetch
+  - ffmpeg
+  - filepilot
+  - flameshot
+  - flexasio
+  - fontbase
+  - fonts
+  - free-download-manager
+  - freecad
+  - furmark
+  - gallery-dl
+  - git
+  - hddscan
+  - icaros
+  - imagemagick
+  - imgbrd-grabber
+  - kestrel
+  - komorebi
+  - krita
+  - librehardwaremonitor
+  - libresprite
+  - libvirtualhid
+  - lite-xl
+  - locale-emulator
+  - masir
+  - mpv
+  - mtag
+  - musescore
+  - mutagen
+  - nanazip
+  - nvim
+  - ohmyposh
+  - onlyoffice
+  - pegasus
+  - pm
+  - powershell
+  - quicklook
+  # Defender blocks its installer, see catalog/app/rustyfiles.yml.
+  # - rustyfiles
+  - spacedrive
+  - ssh-agent
+  - steam
+  - sunshine
+  - sysinternals
+  - teracopy
+  - translumo
+  - vigil-tui
+  - visual-studio
+  - vortex
+  - vscode
+  - wemod
+  - wincdemu
+  - windirstat
+  - windows-terminal
+  - winrar
+  - xnviewmp
+  - yt-dlp
+  - zebar
+  - zellij
+  - zrok
+
+dev:
+  - claude-code
+  - cmake
+  - cpp
+  - cutter
+  - dxc
+  - gdb
+  - ghidra
+  - glsl
+  - godot
+  - iaito
+  - ilspy
+  - imhex
+  - lazygit
+  - llvm
+  - love
+  - lua
+  - make
+  - nasm
+  - nodejs
+  - odin
+  - opencode
+  - openjdk
+  - pix
+  - playdate
+  - python3
+  - radare2
+  - raddbg
+  - renderdoc
+  - rizin
+  - rust
+  - tiled
+  - tracy
+  - typst
+  - unity-hub
+  - vulkan
+  - windbg
+  - x64dbg
+  - zig
+
+hw:
+  - nvidia
+
+sys:
+  - clock
+  - explorer
+  - hyper-v
+  - quick-access
+  - search
+  - start-menu
+  - wsl2
+
+npm:
+  - fkill-cli
+  # neoss reads the sockets with ss, which only Linux has, TCPView of sysinternals does it here.
+  - pageres-cli
+  - playwright
+  - pnpm
+  - serve
+  - yarn

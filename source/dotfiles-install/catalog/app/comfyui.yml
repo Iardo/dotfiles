@@ -1,0 +1,26 @@
+# Node based image and video generation, the models are in ~/llms/models/comfyui and are downloaded by srv-kube.
+gnu:
+  source:
+    git: https://github.com/comfyanonymous/ComfyUI.git
+    version: v0.50.0
+    prefix: ~/.local/comfyui/{version}
+    creates: bin/comfyui
+    bin: [bin/comfyui]
+    depends:
+      fedora: [git, uv]
+    install:
+      - mkdir -p {prefix}/code
+      - cp -a . {prefix}/code
+      - rm -rf {prefix}/code/.git
+      - uv venv --python 3.12 {prefix}/code/.venv
+      - uv pip install --python {prefix}/code/.venv/bin/python --index-url https://download.pytorch.org/whl/cu128 torch torchvision torchaudio
+      - uv pip install --python {prefix}/code/.venv/bin/python -r {prefix}/code/requirements.txt
+      - for c in $(ls models); do mkdir -p "$HOME/llms/models/comfyui/$c"; rm -rf "{prefix}/code/models/$c"; ln -s "$HOME/llms/models/comfyui/$c" "{prefix}/code/models/$c"; done
+      - mkdir -p {prefix}/bin
+      - printf '#!/bin/sh\nexec "{prefix}/code/.venv/bin/python" "{prefix}/code/main.py" "$@"\n' > {prefix}/bin/comfyui
+      - chmod 755 {prefix}/bin/comfyui
+
+
+win:
+  package:
+    windows: Comfy.ComfyUI-Desktop

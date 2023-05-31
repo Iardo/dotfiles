@@ -1,0 +1,17 @@
+# The parsers need a compiler and tree-sitter, telescope needs rg, fd and make.
+requires: [app/fd, app/git, app/ripgrep, dev/gcc, dev/make, dev/tree-sitter]
+
+gnu:
+  package:
+    fedora: neovim
+
+  links:
+    .: ~/.config/nvim
+
+
+win:
+  package:
+    windows: Neovim.Neovim
+
+  links:
+    .: ~/AppData/Local/nvim

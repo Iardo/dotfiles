@@ -1,0 +1,6 @@
+# The distributions are installed by hand, with `wsl --install <name>`.
+win:
+  features: [VirtualMachinePlatform]
+
+  package:
+    windows: Microsoft.WSL

@@ -1,0 +1,17 @@
+# Fedora has an Atuin without the Syntax colors, one of them makes it drop the whole theme.
+gnu:
+  package:
+    fedora: atuin
+
+  links:
+    config.toml: ~/.config/atuin/config.toml
+    themes/uaihu.gnu.toml: ~/.config/atuin/themes/uaihu.toml
+
+
+win:
+  package:
+    windows: Atuinsh.Atuin
+
+  links:
+    config.toml: ~/.config/atuin/config.toml
+    themes/uaihu.win.toml: ~/.config/atuin/themes/uaihu.toml

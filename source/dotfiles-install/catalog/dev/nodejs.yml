@@ -1,0 +1,18 @@
+win:
+  download:
+    url: https://nodejs.org/dist/v{version}/node-v{version}-win-x64.zip
+    version: "24.24.0"
+    sha256: 97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc
+    dest: C:/Toolchain/nodejs/{version}
+    unpack: true
+    bin: [node.exe]
+
+  # The zip would install the global packages inside its own folder, which changes on each version.
+  setup:
+    creates: ~/.npmrc
+    command: >-
+      Set-Content -Path "$HOME/.npmrc" -Value 'prefix=${APPDATA}/npm';
+      $key = Get-Item HKCU:\Environment;
+      $path = $key.GetValue('Path', '', 'DoNotExpandEnvironmentNames');
+      if (($path -split ';') -notcontains "$env:APPDATA\npm") {
+      Set-ItemProperty HKCU:\Environment Path "$path;$env:APPDATA\npm" -Type ExpandString }

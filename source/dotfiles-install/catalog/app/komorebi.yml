@@ -1,0 +1,18 @@
+# A tiling window manager with tabs, it opens at login.
+# Free for personal use only, not for work. Its keys are read by AutoHotkey.
+win:
+  requires: [app/altsnap, app/masir, app/zebar]
+
+  package:
+    windows: [AutoHotkey.AutoHotkey, LGUG2Z.komorebi]
+
+  links:
+    komorebi.win.ahk: ~/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup/komorebi.ahk
+    komorebi.win.json: ~/komorebi.json
+    restore.py: ~/.config/komorebi/restore.py
+    tabbar.py: ~/.config/komorebi/tabbar.py
+    tabs.py: ~/.config/komorebi/tabs.py
+
+  setup:
+    creates: ~/applications.json
+    command: '& "$env:ProgramFiles/komorebi/bin/komorebic.exe" fetch-asc'

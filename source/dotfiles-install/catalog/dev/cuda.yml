@@ -1,0 +1,6 @@
+gnu:
+  package:
+    fedora: cuda-toolkit-13-5
+
+  repo:
+    fedora: cuda

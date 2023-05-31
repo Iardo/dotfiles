@@ -1,0 +1,18 @@
+gnu:
+  source:
+    git: https://github.com/sagb/alttab.git
+    version: v1.8.0
+    prefix: ~/.local/alttab/{version}
+    creates: bin/alttab
+    bin: [bin/alttab]
+    depends:
+      fedora: [autoconf, automake, gcc, git, libX11-devel, libXft-devel, libXmu-devel, libXpm-devel, libXrandr-devel, libXrender-devel, libpng-devel, make, uthash-devel]
+    build:
+      - autoreconf -fi
+      - ./configure
+      - make
+    install:
+      - install -Dm755 src/alttab {prefix}/bin/alttab
+
+  links:
+    alttab.desktop: ~/.config/autostart/alttab.desktop

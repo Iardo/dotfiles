@@ -1,0 +1,6 @@
+gnu:
+  package:
+    fedora: [zathura, zathura-pdf-mupdf]
+
+  links:
+    zathurarc: ~/.config/zathura/zathurarc

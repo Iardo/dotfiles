@@ -1,0 +1,8 @@
+gnu:
+  package:
+    fedora: fd-find
+
+
+win:
+  package:
+    windows: sharkdp.fd

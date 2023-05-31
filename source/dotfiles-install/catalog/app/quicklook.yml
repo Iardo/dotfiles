@@ -1,0 +1,5 @@
+win:
+  package:
+    windows:
+      name: QL-Win.QuickLook
+      listed_as: QuickLook

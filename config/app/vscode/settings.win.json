@@ -1,0 +1,21 @@
+// -*- mode: jsonc -*-
+{
+  "terminal.integrated.defaultProfile.windows": "powershell",
+  "terminal.integrated.profiles.windows": {
+    "ohmyposh": {
+      "args": [
+        "-nologo"
+      ],
+      "path": "pwsh.exe"
+    },
+    "powershell": {
+      "args": [
+        "-nologo",
+        "-ExecutionPolicy",
+        "Bypass",
+      ],
+      "path": "pwsh.exe"
+    }
+  },
+  "window.zoomLevel": 0.6
+}

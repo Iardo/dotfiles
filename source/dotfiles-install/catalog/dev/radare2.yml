@@ -1,0 +1,8 @@
+gnu:
+  package:
+    fedora: radare2
+
+
+win:
+  package:
+    windows: RadareOrg.Radare2

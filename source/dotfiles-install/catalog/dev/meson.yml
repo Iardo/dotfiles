@@ -1,0 +1,8 @@
+win:
+  download:
+    url: https://github.com/mesonbuild/meson/releases/download/{version}/meson-{version}-64.msi
+    version: "1.12.1"
+    sha256: 0e541b6ae656cd9c8f9d5f8ac9eddc22c68d37006ae1dfd055e3ab485519804d
+    dest: C:/Toolchain/meson/{version}
+    unpack: true
+    bin: [meson.exe]

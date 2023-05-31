@@ -1,0 +1,11 @@
+gnu:
+  package:
+    fedora: steam
+
+  repo:
+    fedora: [rpmfusion-free, rpmfusion-nonfree]
+
+
+win:
+  package:
+    windows: Valve.Steam

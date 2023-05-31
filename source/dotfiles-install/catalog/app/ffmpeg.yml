@@ -1,0 +1,16 @@
+gnu:
+  package:
+    fedora: ffmpeg
+
+  repo:
+    fedora: rpmfusion-free
+
+
+win:
+  download:
+    url: https://github.com/GyanD/codexffmpeg/releases/download/{version}.1/ffmpeg-{version}.1-essentials_build.zip
+    version: "6.1"
+    sha256: 742e32fc9f92681f9f254b925e1b613fdd8074ba40749d4879aefdb009b94cc5
+    dest: C:/Toolchain/ffmpeg/{version}
+    unpack: true
+    bin: [bin/ffmpeg.exe]

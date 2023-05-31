@@ -1,0 +1,8 @@
+gnu:
+  package:
+    fedora: blender
+
+
+win:
+  package:
+    windows: BlenderFoundation.Blender

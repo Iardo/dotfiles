@@ -1,0 +1,10 @@
+gnu:
+  package:
+    fedora: [bear, clang, clang-tools-extra, cmake, cppcheck, gcc, gcc-c++, gdb, gtk3-devel, lldb, make, meson, ninja-build, perf]
+
+
+win:
+  requires: [dev/cppcheck, dev/gcc, dev/llvm, dev/meson]
+
+  package:
+    windows: Ninja-build.Ninja

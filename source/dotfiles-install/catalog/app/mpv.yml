@@ -1,0 +1,22 @@
+gnu:
+  package:
+    fedora: mpv
+
+  links:
+    .: ~/.config/mpv
+
+
+win:
+  download:
+    url: https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20261210/mpv-x86_64-{version}.7z
+    version: "20261210-git-afd386480c"
+    sha256: f91b579ecbbf620c7dcd4de100e5a79589fb5ea224e9d2e95c78c792d5eea63a
+    dest: C:/Program Files/Mpv/{version}
+    unpack: true
+    strip: 0
+    bin: [mpv.exe]
+    shortcuts:
+      mpv: mpv.exe
+
+  links:
+    .: ~/AppData/Roaming/mpv

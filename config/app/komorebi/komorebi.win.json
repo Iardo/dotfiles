@@ -1,0 +1,271 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LGUG2Z/komorebi/v0.1.41/schema.json",
+  "app_specific_configuration_path": "$Env:USERPROFILE/applications.json",
+  "window_hiding_behaviour": "Cloak",
+  "default_workspace_padding": 0,
+  "default_container_padding": 0,
+  "border": true,
+  "border_width": 2,
+  "border_offset": -1,
+  "border_style": "Square",
+  "border_implementation": "Windows",
+  "border_colours": {
+    "floating": "#2ECC71",
+    "monocle": "#2ECC71",
+    "single": "#2ECC71",
+    "stack": "#2ECC71",
+    "unfocused": "#222222"
+  },
+  "stackbar": {
+    "height": 48,
+    "mode": "OnStack",
+    "tabs": {
+      "width": 1,
+      "background": "#222222",
+      "focused_text": "#222222",
+      "unfocused_text": "#222222"
+    }
+  },
+  "mouse_follows_focus": false,
+  "ignore_rules": [
+    {
+      "kind": "Exe",
+      "id": "AutoHotkey64.exe",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Exe",
+      "id": "fdm.exe",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Exe",
+      "id": "flameshot.exe",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Exe",
+      "id": "Lively.exe",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Exe",
+      "id": "QuickLook.exe",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Exe",
+      "id": "SnippingTool.exe",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Exe",
+      "id": "SystemSettings.exe",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Exe",
+      "id": "Taskmgr.exe",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Exe",
+      "id": "Ueli.exe",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Exe",
+      "id": "zebar.exe",
+      "matching_strategy": "Equals"
+    },
+    [
+      {
+        "kind": "Exe",
+        "id": "WindowsTerminal.exe",
+        "matching_strategy": "Equals"
+      },
+      {
+        "kind": "Title",
+        "id": "^quake( \\| |$)",
+        "matching_strategy": "Regex"
+      }
+    ],
+    {
+      "kind": "Title",
+      "id": "[Pp]icture.in.[Pp]icture",
+      "matching_strategy": "Regex"
+    },
+    [
+      {
+        "kind": "Exe",
+        "id": "PowerToys.exe",
+        "matching_strategy": "Equals"
+      },
+      {
+        "kind": "Class",
+        "id": "PowerAccent",
+        "matching_strategy": "Contains"
+      }
+    ],
+    [
+      {
+        "kind": "Exe",
+        "id": "PowerToys.exe",
+        "matching_strategy": "Equals"
+      },
+      {
+        "kind": "Title",
+        "id": " - Peek",
+        "matching_strategy": "Contains"
+      }
+    ],
+    [
+      {
+        "kind": "Exe",
+        "id": "ApplicationFrameHost.exe",
+        "matching_strategy": "Equals"
+      },
+      {
+        "kind": "Class",
+        "id": "ApplicationFrameWindow",
+        "matching_strategy": "Equals"
+      }
+    ],
+    [
+      {
+        "kind": "Exe",
+        "id": "pythonw.exe",
+        "matching_strategy": "Equals"
+      },
+      {
+        "kind": "Title",
+        "id": "dmenu",
+        "matching_strategy": "Equals"
+      }
+    ],
+    [
+      {
+        "kind": "Exe",
+        "id": "pythonw.exe",
+        "matching_strategy": "Equals"
+      },
+      {
+        "kind": "Title",
+        "id": "tabbar",
+        "matching_strategy": "Equals"
+      }
+    ]
+  ],
+  "layered_applications": [
+    {
+      "kind": "Exe",
+      "id": ".exe",
+      "matching_strategy": "EndsWith"
+    }
+  ],
+  "monitors": [
+    {
+      "workspaces": [
+        {
+          "name": "media",
+          "layout": "Columns",
+          "window_container_behaviour": "Create",
+          "initial_workspace_rules": [
+            {
+              "kind": "Exe",
+              "id": "chrome.exe",
+              "matching_strategy": "Equals"
+            },
+            {
+              "kind": "Exe",
+              "id": "firefox.exe",
+              "matching_strategy": "Equals"
+            },
+            {
+              "kind": "Exe",
+              "id": "mpc-hc64.exe",
+              "matching_strategy": "Equals"
+            },
+            {
+              "kind": "Exe",
+              "id": "msedge.exe",
+              "matching_strategy": "Equals"
+            },
+            {
+              "kind": "Exe",
+              "id": "mpv.exe",
+              "matching_strategy": "Equals"
+            },
+            {
+              "kind": "Exe",
+              "id": "opera.exe",
+              "matching_strategy": "Equals"
+            }
+          ]
+        },
+        {
+          "name": "main",
+          "layout": "Columns",
+          "window_container_behaviour": "Create",
+          "initial_workspace_rules": [
+            {
+              "kind": "Exe",
+              "id": "alacritty.exe",
+              "matching_strategy": "Equals"
+            },
+            {
+              "kind": "Exe",
+              "id": "Discord.exe",
+              "matching_strategy": "Equals"
+            },
+            {
+              "kind": "Exe",
+              "id": "Telegram.exe",
+              "matching_strategy": "Equals"
+            }
+          ]
+        },
+        {
+          "name": "test",
+          "layout": "Columns",
+          "window_container_behaviour": "Create"
+        },
+        {
+          "name": "code:4",
+          "layout": "Columns",
+          "window_container_behaviour": "Create"
+        },
+        {
+          "name": "code:5",
+          "layout": "Columns",
+          "window_container_behaviour": "Create"
+        },
+        {
+          "name": "code:6",
+          "layout": "Columns",
+          "window_container_behaviour": "Create"
+        },
+        {
+          "name": "code:7",
+          "layout": "Columns",
+          "window_container_behaviour": "Create"
+        },
+        {
+          "name": "code:8",
+          "layout": "Columns",
+          "window_container_behaviour": "Create"
+        },
+        {
+          "name": "code:9",
+          "layout": "Columns",
+          "window_container_behaviour": "Create"
+        },
+        {
+          "name": "code:10",
+          "layout": "Columns",
+          "window_container_behaviour": "Create"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Every program at the top level of the start menu, without the links that are not programs.
+# It runs again when something new appears, what it takes out goes to a backup folder.
+win:
+  requires: [dev/python3]
+
+  setup:
+    unless: python '{repo}/static/scripts/windows-start-menu.py' plan
+    command: python '{repo}/static/scripts/windows-start-menu.py' apply

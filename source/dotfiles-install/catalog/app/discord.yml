@@ -1,0 +1,11 @@
+gnu:
+  package:
+    fedora: discord
+
+  repo:
+    fedora: rpmfusion-nonfree
+
+
+win:
+  package:
+    windows: Discord.Discord

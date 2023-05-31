@@ -1,0 +1,9 @@
+win:
+  download:
+    url: https://github.com/ImageMagick/ImageMagick/releases/download/{version}/ImageMagick-{version}-portable-Q16-HDRI-x64.7z
+    version: "7.1.2-38"
+    sha256: 709ceb8d7284812a6f0cf9ab233467271a8e5ed8915cb5383afe91e4fd1da320
+    dest: C:/Toolchain/imagemagick/{version}
+    unpack: true
+    strip: 0
+    bin: [magick.exe]
