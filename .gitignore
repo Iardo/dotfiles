@@ -1,0 +1,16 @@
+# include folders:
+# ignored folders:
+__pycache__/
+.claude
+.roo
+.vs
+
+# --------------------
+# include files:
+!.gitkeep
+
+# ignored files:
+.cache/
+.ds_store
+.uuid
+/CLAUDE.md

@@ -1,0 +1,5 @@
+package:
+  fedora: oh-my-posh
+
+links:
+  .: ~/.config/ohmyposh

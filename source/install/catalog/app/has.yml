@@ -1,0 +1,4 @@
+download:
+  url: https://raw.githubusercontent.com/kdabir/has/{version}/has
+  version: "v1.6.0"
+  dest: ~/.local/bin/has

@@ -1,0 +1,9 @@
+package:
+  fedora: lite-xl
+
+links:
+  colors: ~/.config/lite-xl/colors
+  fonts: ~/.config/lite-xl/fonts
+  init.lua: ~/.config/lite-xl/init.lua
+  libraries: ~/.config/lite-xl/libraries
+  plugins: ~/.config/lite-xl/plugins

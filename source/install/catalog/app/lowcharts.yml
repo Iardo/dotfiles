@@ -1,0 +1,5 @@
+download:
+  url: https://github.com/juan-leon/lowcharts/releases/download/v{version}/lowcharts-{version}-x86_64-unknown-linux-gnu.tar.gz
+  version: "0.5.9"
+  dest: ~/.local/bin/lowcharts
+  extract: lowcharts

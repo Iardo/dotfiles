@@ -1,0 +1,4 @@
+links:
+  fonts.conf: ~/.config/fontconfig/fonts.conf
+
+requires: [app/fonts]

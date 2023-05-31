@@ -1,0 +1,267 @@
+machine_name: iardo-desktop
+machine_label: iardo-desktop
+platform: gnu
+distribution: fedora
+shell: zsh
+
+apps:
+  - adw-gtk3
+  - alacritty
+  - android-studio
+  - asciinema
+  - atac
+  - atuin
+  - await
+  - balena-etcher
+  - bash
+  - bat
+  - blender
+  - blueman
+  - boilr
+  - bruno
+  - btop
+  - cgasm
+  - chkbit
+  - choose
+  - claude-code
+  - clog-cli
+  - coolercontrol
+  - curl
+  - curlie
+  - dasel
+  - ddev
+  - delta
+  - direnv
+  - discord
+  - dmenu
+  - docker
+  - duf
+  - dunst
+  - dust
+  - dyff
+  - eza
+  - f2
+  - fastfetch
+  - fd
+  - feh
+  - ffmpeg
+  - firefox
+  - flameshot
+  - flutter
+  - fontconfig
+  - fonts
+  - freecad
+  - fx
+  - fzf
+  - galendae
+  - gallery-dl
+  - gdb-dashboard
+  - git
+  - gitfetch
+  - glow
+  - google-chrome
+  - gparted
+  - gping
+  - gtk
+  - has
+  - helm
+  - httpie
+  - hushlogin
+  - i3
+  - i3status
+  - imv
+  - jq
+  - just
+  - lazygit
+  - lf
+  - lite-xl
+  - lowcharts
+  - lxpolkit
+  - ly
+  - mdcat
+  - mpv
+  - mq
+  - mumble
+  - mutagen
+  - mycli
+  - navi
+  - nothing-less
+  - npm
+  - nvim
+  - ohmyposh
+  - onlyoffice
+  - opencode
+  - openvpn
+  - papirus
+  - parcellite
+  - parted
+  - pastel
+  - pgcli
+  - picom
+  - plocate
+  - pm
+  - portal
+  - qalculate-gtk
+  - rare
+  - rclone
+  - readline
+  - reflex
+  - rsync
+  - rustnet
+  - samba
+  - scc
+  - sd
+  - shellspec
+  - ssh-agent
+  - superfile
+  - tar
+  - tealdeer
+  - terminus
+  - thunar
+  - tock
+  - up
+  - updo
+  - upterm
+  - vhs
+  - vim
+  - vscode
+  - xdebug
+  - xdg
+  - xorg
+  - xq
+  - xrandr
+  - xset
+  - xwininfo
+  - yank
+  - yq
+  - yt-dlp
+  - zathura
+  - zellij
+  - zoekt
+  - zsh
+
+hw:
+  - amd-gpu-firmware
+  - amd-ucode-firmware
+  - atheros-firmware
+  - bluez-cups
+  - brcmfmac-firmware
+  - cirrus-audio-firmware
+  - intel
+  - intel-audio-firmware
+  - intel-gpu-firmware
+  - intel-vsc-firmware
+  - iwlbluetooth-firmware
+  - iwlegacy-firmware
+  - iwlwifi-dvm-firmware
+  - iwlwifi-mld-firmware
+  - iwlwifi-mvm-firmware
+  - libertas-firmware
+  - mesa
+  - mt7xxx-firmware
+  - nvidia
+  - nvidia-gpu-firmware
+  - nxpwireless-firmware
+  - qcom-wwan-firmware
+  - realtek-firmware
+  - tiwilink-firmware
+  - wireless-regdb
+  - xorg-x11-drv-nvidia
+
+sys:
+  - cryptsetup
+  - dnf5
+  - dracut-config-rescue
+  - gstreamer
+  - kernel
+  - packagekit
+  - pipewire
+  - selinux
+  - systemd
+  - util-linux
+
+dev:
+  - cpp
+  - cuda
+  - cutter
+  - deno
+  - dxc
+  - elixir
+  - erlang
+  - gh
+  - ghidra
+  - glsl
+  - godot
+  - golang
+  - guestfs-tools
+  - iaito
+  - imhex
+  - julia
+  - libvirt
+  - llvm
+  - lorax
+  - love
+  - lua
+  - nasm
+  - ocaml
+  - odin
+  - opengl
+  - openjdk
+  - php
+  - python3
+  - qemu
+  - radare2
+  - rizin
+  - roc
+  - rust
+  - sbcl
+  - sourcegit
+  - tar
+  - unzip
+  - uv
+  - virt-manager
+  - virt-viewer
+  - vulkan
+  - webassembly
+  - xorriso
+  - zig
+
+npm:
+  - fkill-cli
+  - neoss
+  - pageres-cli
+  - playwright
+  - serve
+
+ignore:
+  - kmod-nvidia-*
+
+etc:
+  - path: dconf/db/local.d/00-dotfiles
+    on_change: dconf
+  - path: dracut.conf.d
+    on_change: dracut
+  - src: config/etc/i3-bar.iardo-desktop-game.conf
+    dest: /etc/i3-bar.conf
+  - path: ly
+  - path: php.d
+  - path: smartmontools
+  - path: sysctl.d
+    on_change: sysctl
+  - path: systemd/system/fbcon-cursor.service
+    on_change: fbcon
+  - path: locale.conf
+  - src: config/etc/vconsole.iardo-desktop-game.conf
+    dest: /etc/vconsole.conf
+    on_change: vconsole
+  - src: static/font/zap-vga32-ext.psf
+    dest: /usr/lib/kbd/consolefonts/zap-vga32-ext.psf
+    on_change: vconsole
+
+hooks:
+  dconf: dconf update
+  dracut: "sh -c 'akmods --force; dracut --force'"
+  # The unit waits for the login on tty1, which waits for the first boot to end, so waiting for the start would never return.
+  fbcon: sh -c 'systemctl daemon-reload; systemctl enable fbcon-cursor.service; systemctl --no-block start fbcon-cursor.service'
+  sysctl: sysctl --system
+  vconsole: systemctl restart systemd-vconsole-setup.service

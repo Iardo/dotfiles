@@ -1,0 +1,558 @@
+// -*- mode: jsonc -*-
+{
+  "[.stylelintrc]": {
+    "editor.defaultFormatter": "foxundermoon.shell-format"
+  },
+  "[.theme]": {
+    "editor.tabSize": 2,
+  },
+  "[asm-intel-x86-generic]": {
+    "editor.defaultFormatter": "CoolSpy3.coolspy3-asm-formatter"
+  },
+  "[c3]": {
+    "editor.defaultFormatter": "ms-vscode.cpptools"
+  },
+  "[css][sass][scss]": {
+    "editor.tabSize": 2,
+    "editor.defaultFormatter": "stylelint.vscode-stylelint",
+    "editor.codeActionsOnSave": {
+      "source.fixAll.stylelint": "explicit"
+    }
+  },
+  "[dockerfile]": { },
+  "[elixir]": {
+    "editor.defaultFormatter": "JakeBecker.elixir-ls"
+  },
+  "[html]": {
+    "editor.defaultFormatter": "vscode.html-language-features",
+  },
+  "[ignore]": {
+    "editor.defaultFormatter": "foxundermoon.shell-format"
+  },
+  "[ini]": {
+    "editor.defaultFormatter": "lkrms.inifmt"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features"
+  },
+  "[javascript][javascriptreact]": {
+    "editor.tabSize": 4,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.codeActionsOnSave": {
+      "source.fixAll": "never",
+      "source.fixAll.eslint": "never",
+      "source.fixAll.tslint": "never"
+    }
+  },
+  "[javascript][javascriptreact][typescript][typescriptreact]": {
+    "editor.codeActionsOnSave": {
+      "source.fixAll": "never",
+      "source.fixAll.eslint": "never",
+      "source.fixAll.tslint": "never"
+    }
+  },
+  "[json][jsonc]": {
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2,
+    "editor.defaultFormatter": "vscode.json-language-features",
+  },
+  "[lua]": { },
+  "[makefile]": {
+    "editor.insertSpaces": false,
+    "editor.tabSize": 4
+  },
+  "[mdx]": {
+    "editor.formatOnSave": false
+  },
+  "[nix]": {
+    "editor.formatOnSave": false
+  },
+  "[php]": {
+    "editor.tabSize": 4,
+  },
+  "[python]": {
+    "editor.formatOnSave": false,
+    "editor.tabSize": 4,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.ruff": "never",
+      "source.organizeImports.ruff": "never"
+    }
+  },
+  "[rust]": {
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4,
+    "editor.defaultFormatter": "rust-lang.rust-analyzer",
+  },
+  "[scss]": {
+    "editor.defaultFormatter": "vscode.css-language-features"
+  },
+  "[svg][xml]": {
+    "editor.formatOnSave": false,
+  },
+  "[toml]": {
+    "editor.formatOnSave": false,
+  },
+  "[twig]": {
+    "editor.tabSize": 2,
+    "editor.formatOnSave": false,
+  },
+  "[typescript][typescriptreact]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features",
+    "editor.codeActionsOnSave": {
+      "source.fixAll": "never",
+      "source.fixAll.eslint": "never",
+      "source.fixAll.tslint": "never"
+    }
+  },
+  "[typst-code]": {
+    "editor.wordSeparators": "`~!@#$%^&*()_-=+[{]}\\|;:'\",.<>/?"
+  },
+  "[typst]": {
+    "editor.wordSeparators": "`~!@#$%^&*()_-=+[{]}\\|;:'\",.<>/?"
+  },
+  "[velocity]": {
+    "editor.formatOnSave": false,
+    "editor.tabSize": 2,
+  },
+  "[zig]": {
+    "editor.defaultFormatter": "ziglang.vscode-zig",
+  },
+  "accessibility.signals.lineHasBreakpoint": {
+    "sound": "off"
+  },
+  "accessibility.signals.lineHasError": {
+    "sound": "off"
+  },
+  "accessibility.signals.lineHasFoldedArea": {
+    "sound": "off"
+  },
+  "accessibility.signals.lineHasInlineSuggestion": {
+    "sound": "off"
+  },
+  "accessibility.signals.noInlayHints": {
+    "sound": "off"
+  },
+  "accessibility.signals.onDebugBreak": {
+    "sound": "off"
+  },
+  "accessibility.signals.terminalBell": {
+    "sound": "off"
+  },
+  "C_Cpp.autoAddFileAssociations": false,
+  "C_Cpp.clang_format_fallbackStyle": "{BasedOnStyle: Google, IndentWidth: 2, TabWidth: 2}",
+  "chat.experimental.useSkillAdherencePrompt": true,
+  "chat.useAgentSkills": true,
+  "chat.useNestedAgentsMdFiles": true,
+  "claudeCode.claudeProcessWrapper": "/home/iardo/works/iardo/software/gitrepo/dotfiles/scripts/claude-wrapper.sh",
+  "claudeCode.focusView": false,
+  "claudeCode.hideOnboarding": true,
+  "claudeCode.preferredLocation": "panel",
+  "cmake.configureOnOpen": false,
+  "cmake.showOptionsMovedNotification": false,
+  "custom-ui-style.font.monospace": "Iosevka Custom",
+  "custom-ui-style.font.sansSerif": "Iosevka Custom",
+  "color-highlight.languages": [
+    "css",
+    "javascript",
+    "json",
+    "jsonc",
+    "lua",
+    "plaintext",
+    "sass",
+    "scss",
+    "toml",
+    "twig",
+    "vssettings",
+    "vstheme",
+    "xml",
+    "yaml",
+    "yml",
+  ],
+  "color-highlight.markerType": "dot-after",
+  "color-highlight.useARGB": true,
+  "custom-language-properties": {
+    "php.comments.lineComment": "//",
+    "php.comments.blockComment": [ "/*", "*/" ]
+  },
+  "debug.allowBreakpointsEverywhere": true,
+  "debug.console.fontSize": 18,
+  "debug.inlineValues": "on",
+  "debug.showInStatusBar": "never",
+  "debug.toolBarLocation": "commandCenter",
+  "dev.containers.repositoryConfigurationPaths": [
+    "."
+  ],
+  "diffEditor.useInlineViewWhenSpaceIsLimited": false,
+  "docker.extension.enableComposeLanguageServer": false,
+  "editor.acceptSuggestionOnCommitCharacter": false,
+  "editor.acceptSuggestionOnEnter": "off",
+  "editor.accessibilitySupport": "off",
+  "editor.autoClosingBrackets": "never",
+  "editor.bracketPairColorization.enabled": false,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "never",
+    "source.fixAll.tslint": "never",
+    "source.fixAll.stylelint": "never"
+  },
+  "editor.colorDecorators": false,
+  "editor.cursorBlinking": "solid",
+  "editor.cursorStyle": "block",
+  "editor.detectIndentation": false,
+  "editor.fontFamily": "Iosevka Custom",
+  "editor.fontLigatures": true,
+  "editor.fontSize": 18,
+  "editor.formatOnPaste": false,
+  "editor.formatOnType": false,
+  "editor.glyphMargin": true,
+  "editor.inlayHints.enabled": "off",
+  "editor.insertSpaces": true,
+  "editor.lineNumbers": "relative",
+  "editor.minimap.enabled": false,
+  "editor.minimap.scale": 1,
+  "editor.minimap.showSlider": "always",
+  "editor.parameterHints.enabled": true,
+  "editor.quickSuggestions": {
+    "comments": true,
+    "other": true,
+    "strings": true
+  },
+  "editor.quickSuggestionsDelay": 10,
+  // "editor.rulers": [
+  //   80
+  // ],
+  "editor.selectionClipboard": false,
+  "editor.snippetSuggestions": "top",
+  "editor.stablePeek": false,
+  "editor.stickyScroll.enabled": false,
+  "editor.suggest.localityBonus": true,
+  "editor.suggest.snippetsPreventQuickSuggestions": false,
+  "editor.suggestOnTriggerCharacters": true,
+  "editor.suggestSelection": "first",
+  "editor.tabCompletion": "on",
+  "editor.tabSize": 4,
+  "editor.tokenColorCustomizations": {
+    "textMateRules": [
+      {
+        "scope": "comment",
+        "settings": {
+          "fontStyle": ""
+        }
+      }
+    ]
+  },
+  "editor.wordBasedSuggestions": "matchingDocuments",
+  "editor.wordSeparators": "`~!@#$%^&*()_-=+[{]}\\|;:'\",.<>/?",
+  "editor.wordWrap": "off",
+  "editor.wrappingIndent": "none",
+  "emmet.includeLanguages": {
+    "*.html.twig": "html",
+    "javascript": "javascriptreact",
+    "mdx": "html",
+    "twig": "html"
+  },
+  "emmet.showSuggestionsAsSnippets": true,
+  "emmet.triggerExpansionOnTab": true,
+  "eslint.enable": false,
+  "eslint.format.enable": true,
+  "eslint.options": {
+    "overrideConfig": {
+      "parserOptions": {
+        "requireConfigFile": false,
+        "ecmaVersion": 2020,
+        "sourceType": "module",
+        "ecmaFeatures": {
+          "jsx": true
+        }
+      },
+      "rules": {
+        "eol-last": 1,
+        "no-trailing-spaces": 1,
+        "indent": [ "error", 4 ],
+        "quotes": [ 2, "single", "avoid-escape" ],
+        "semi": 1,
+        "strict": 0
+      }
+    }
+  },
+  "eslint.run": "onSave",
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact",
+  ],
+  "eslint.workingDirectories": [
+    {
+      "mode": "auto"
+    }
+  ],
+  "explorer.autoReveal": false,
+  "explorer.compactFolders": false,
+  "explorer.confirmDelete": false,
+  "explorer.confirmDragAndDrop": false,
+  "extensions.ignoreRecommendations": true,
+  "files.associations": {
+    "*.c": "c",
+    "*.cc": "cpp",
+    "*.cpp": "cpp",
+    "*.el": "commonlisp",
+    "*.env-*": "dotenv",
+    "*.env": "dotenv",
+    "*.h": "c",
+    "*.h++": "c++",
+    "*.hh": "c++",
+    "*.hpp": "c++",
+    "*.inc": "php",
+    "*.info": "ini",
+    "*.install": "php",
+    "*.json": "jsonc",
+    "*.mjs": "javascript",
+    "*.module": "php",
+    "*.php": "php",
+    "*.prettierrc": "jsonc",
+    "*.stylelintrc": "jsonc",
+    "*.test": "php",
+    "*.theme": "php",
+    "*.toml": "toml",
+    "*.tpl.php": "php",
+    "*.yml": "yaml",
+    "*.zsh-theme": "shellscript",
+    "*.zsh": "shellscript",
+    "caddyfile*": "caddyfile",
+    "config": "ini",
+  },
+  "files.autoSave": "off",
+  "files.exclude": {
+    "**/.DS_Store": true,
+    "**/.git": false,
+    "**/.hg": true,
+    "**/.svn": true,
+    "**/.trunk/*actions/": true,
+    "**/.trunk/*logs/": true,
+    "**/.trunk/*out": true,
+    "**/.trunk/*out/": true,
+    "**/.trunk/*plugins/": true,
+    "**/node_modules": false,
+    "**/vendor": false,
+  },
+  "files.watcherExclude": {
+    "**/.trunk/*out": true,
+    "**/.trunk/*out/": true,
+    "**/.trunk/*actions/": true,
+    "**/.trunk/*logs/": true,
+    "**/.trunk/*plugins/": true
+  },
+  "filesize.use24HourFormat": false,
+  "git.confirmSync": false,
+  "git.openRepositoryInParentFolders": "never",
+  "git.repositoryScanIgnoredFolders": [
+    "globalStorage",
+    "History",
+    "node_modules",
+    "workspaceStorage"
+  ],
+  "github.copilot.enable": {
+    "*": false,
+    "plaintext": false,
+    "markdown": false,
+    "scminput": false
+  },
+  "gitlens.codeLens.authors.enabled": false,
+  "gitlens.codeLens.enabled": false,
+  "gitlens.codeLens.recentChange.enabled": false,
+  "gitlens.currentLine.pullRequests.enabled": false,
+  "gitlens.hovers.enabled": false,
+  "gitlens.statusBar.enabled": false,
+  "gitlens.views.commitDetails.files.layout": "tree",
+  "gitlens.views.commits.files.layout": "list",
+  "godot_tools.editor_path": "",
+  "godotTools.editorPath.godot3": "",
+  "godotTools.editorPath.godot4": "",
+  "js/ts.tsdk": "./node_modules/typescript/lib",
+  "js/ts.updateImportsOnFileMove.enabled": "always",
+  "json.format.keepLines": true,
+  "json.schemaDownload.enable": false,
+  "kilo-code.new.showTaskTimeline": false,
+  "kotlin.debugAdapter.enabled": false,
+  "kotlin.languageServer.enabled": false,
+  "liveServer.settings.donotShowInfoMsg": true,
+  "makefile.configureOnOpen": false,
+  "php.validate.enable": false,
+  "prettier.enable": false,
+  "references.preferredLocation": "peek",
+  "remote.autoForwardPortsSource": "hybrid",
+  "remote.SSH.remotePlatform": {
+    "cherry.mikasa.local": "linux",
+    "chocolat.mikasa.local": "linux",
+    "chocolat.lan": "linux",
+    "chocolat.home": "linux",
+    "iardo-laptop-dev.home": "linux",
+    "192.168.1.12": "linux"
+  },
+  "ruff.nativeServer": "on",
+  // "rust-analyzer.rustfmt.extraArgs": [
+  //   "--config",
+  //   "tab_spaces=2"
+  // ],
+  "search.exclude": {
+    "**/android": true,
+    "**/node_modules": true,
+    "**/vendor": true,
+  },
+  "search.quickOpen.includeHistory": false,
+  "search.useGlobalIgnoreFiles": true,
+  "search.useIgnoreFiles": false,
+  "security.allowedUNCHosts": [
+    "wsl.localhost"
+  ],
+  "security.workspace.trust.untrustedFiles": "open",
+  "settingsSync.ignoredExtensions": [
+    "withfig.fig",
+    "dart-code.dart-code"
+  ],
+  "statusbarDebugger.actions": [
+    "pause",
+    "continue",
+    "step_over",
+    "step_into",
+    "step_out",
+    "restart",
+    "stop"
+  ],
+  "statusbarDebugger.actionsIcons": [
+    "❙❙",
+    "$(triangle-right)",
+    "$(arrow-right)",
+    "$(arrow-down)",
+    "$(arrow-up)",
+    "$(mail-reply)",
+    "$(primitive-square)"
+  ],
+  "statusbarDebugger.activeColor": "",
+  "statusbarDebugger.alignment": "left",
+  "statusbarDebugger.command": "auto",
+  "statusbarDebugger.priority": -10,
+  "statusbarDebugger.template": "$(bug) [name]",
+  "svelte.enable-ts-plugin": true,
+  "svelte.plugin.svelte.format.config.svelteSortOrder": "",
+  "svg.preview.mode": "svg",
+  "telemetry.telemetryLevel": "off",
+  "terminal.external.windowsExec": "wt",
+  "terminal.integrated.allowChords": false,
+  "terminal.integrated.commandsToSkipShell": [
+    "kilo-code.new.agentManagerOpen",
+    "kilo-code.new.agentManager.showTerminal"
+  ],
+  "terminal.integrated.defaultProfile.linux": "zsh",
+  "terminal.integrated.defaultProfile.windows": "powershell",
+  "terminal.integrated.enableVisualBell": false,
+  "terminal.integrated.env.osx": {
+    "FIG_NEW_SESSION": "1"
+  },
+  "terminal.integrated.fontFamily": "Iosevka Custom Light, Symbols Nerd Font",
+  "terminal.integrated.fontSize": 16,
+  "terminal.integrated.gpuAcceleration": "on",
+  "terminal.integrated.initialHint": false,
+  "terminal.integrated.minimumContrastRatio": 4.5,
+
+  "terminal.integrated.profiles.linux": {
+    "bash": {
+      "path": "bash",
+      "icon": "terminal-bash",
+      "args": [
+        "-i"
+      ]
+    },
+    "zsh": {
+      "path": "zsh",
+      "args": [ ]
+    },
+  },
+  "terminal.integrated.profiles.windows": {
+    "powershell": {
+      "source": "PowerShell",
+      "args": [
+        "-nologo",
+        "-ExecutionPolicy",
+        "Bypass",
+      ]
+    },
+    "ohmyposh": {
+      "path": "pwsh.exe",
+      "args": [
+        "-nologo"
+      ]
+    }
+  },
+  "terminal.integrated.scrollback": 10000,
+  "terminal.integrated.stickyScroll.enabled": false,
+  "tinymist.fontPaths": [
+    ".",
+  ],
+  "todohighlight.isCaseSensitive": false,
+  "todohighlight.keywords": [
+    {
+      "text": "FIXME:",
+      "color": "#FFFFFF",
+      "backgroundColor": "#E91E63"
+    },
+    {
+      "text": "TODO:",
+      "color": "#FFFFFF",
+      "backgroundColor": "#FF9800"
+    },
+    {
+      "text": "NOTE:",
+      "color": "#FFFFFF",
+      "backgroundColor": "#4CAF50"
+    },
+    {
+      "text": "LEGACY:",
+      "color": "#FFFFFF",
+      "backgroundColor": "#546E7A"
+    }
+  ],
+  "twig-language-2.indentStyle": "space",
+  "update.mode": "none",
+  "vim.history": 4999,
+  "vim.statusBarColorControl": false,
+  "vsicons.dontShowNewVersionMessage": true,
+  "window.restoreWindows": "folders",
+  "window.zoomLevel": 1,
+  "workbench.commandPalette.history": 0,
+  "workbench.editor.empty.hint": "hidden",
+  "workbench.editor.enablePreview": false,
+  "workbench.editor.openSideBySideDirection": "right",
+  "workbench.editor.showTabs": "multiple",
+  "workbench.editor.tabActionLocation": "left",
+  "workbench.editor.tabCloseButton": "left",
+  "workbench.iconTheme": "vscode-icons-mac",
+  "workbench.list.horizontalScrolling": true,
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "workbench.startupEditor": "newUntitledFile",
+  "workbench.tree.indent": 26,
+  "zig.checkForUpdate": false,
+  "zig.formattingProvider": "off",
+  "zig.path": "zig",
+  "zig.zls.checkForUpdate": false,
+  "zig.zls.enableInlayHints": false,
+  "zig.zls.inlayHintsHideRedundantParamNames": true,
+  "zig.zls.inlayHintsHideRedundantParamNamesLastToken": true,
+  "zig.zls.inlayHintsShowBuiltin": false,
+  "zig.zls.inlayHintsShowParameterName": false,
+  "zig.zls.inlayHintsShowVariableTypeHints": false,
+  "zig.zls.path": "zls",
+  "roo-cline.debug": false,
+  "roo-cline.allowedCommands": [
+    "git log",
+    "git diff",
+    "git show"
+  ],
+  "roo-cline.deniedCommands": [ ],
+  "gitlens.graph.details.location": "auto",
+  "git.suggestSmartCommit": false,
+  "claudeCode.allowDangerouslySkipPermissions": true,
+  "diffEditor.ignoreTrimWhitespace": false,
+  "workbench.colorTheme": "Uaihu",
+  "terminal.integrated.enableMultiLinePasteWarning": "never",
+}

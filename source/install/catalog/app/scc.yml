@@ -1,0 +1,5 @@
+download:
+  url: https://github.com/boyter/scc/releases/download/{version}/scc_Linux_x86_64.tar.gz
+  version: "v4.1.0"
+  dest: ~/.local/bin/scc
+  extract: scc

@@ -1,0 +1,5 @@
+package:
+  fedora: i3status
+
+links:
+  config: ~/.config/i3status/config

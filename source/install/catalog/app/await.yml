@@ -1,0 +1,5 @@
+download:
+  url: https://github.com/slavaGanzin/await/releases/download/{version}/await-{version}-x86_64-unknown-linux-gnu.tar.gz
+  version: "2.11.0"
+  dest: ~/.local/bin/await
+  extract: await

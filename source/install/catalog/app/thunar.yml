@@ -1,0 +1,12 @@
+package:
+  fedora: Thunar
+
+links:
+  scale.conf: ~/.config/systemd/user/thunar.service.d/scale.conf
+  uca.xml: ~/.config/Thunar/uca.xml
+
+seeds:
+  accels.scm: ~/.config/Thunar/accels.scm
+  bookmarks: ~/.config/gtk-3.0/bookmarks
+
+requires: [app/thunar-archive-plugin]

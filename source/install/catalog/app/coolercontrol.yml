@@ -1,0 +1,8 @@
+package:
+  fedora: [coolercontrol, coolercontrold]
+
+repo:
+  fedora: coolercontrol
+
+services:
+  start: [coolercontrold.service]

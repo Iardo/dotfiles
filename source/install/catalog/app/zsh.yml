@@ -1,0 +1,9 @@
+requires: [app/zsh-autosuggestions, app/zsh-completions, app/zsh-git, app/zsh-syntax-highlighting]
+
+package:
+  fedora: zsh
+
+links:
+  .: ~/.config/zsh
+  zprofile: ~/.zprofile
+  zshrc: ~/.zshrc

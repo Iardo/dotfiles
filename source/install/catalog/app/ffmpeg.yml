@@ -1,0 +1,5 @@
+package:
+  fedora: ffmpeg
+
+repo:
+  fedora: rpmfusion-free

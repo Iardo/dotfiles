@@ -1,0 +1,60 @@
+/* Colors: uaihu palette, with the lime of the i3 bar as the accent text. */
+/* They are the named colors of the adw-gtk3 theme, so the theme does the rest. */
+
+/* Windows and lists */
+@define-color window_bg_color #000000;
+@define-color window_fg_color #FCFCFC;
+@define-color view_bg_color #000000;
+@define-color view_fg_color #FCFCFC;
+@define-color dialog_bg_color #000000;
+@define-color dialog_fg_color #FCFCFC;
+@define-color card_bg_color #16161C;
+@define-color card_fg_color #FCFCFC;
+@define-color popover_bg_color #16161C;
+@define-color popover_fg_color #FCFCFC;
+
+/* Bars and side panes */
+@define-color headerbar_bg_color #000000;
+@define-color headerbar_fg_color #FCFCFC;
+@define-color headerbar_border_color #2E303E;
+@define-color headerbar_backdrop_color #000000;
+@define-color sidebar_bg_color #000000;
+@define-color sidebar_fg_color #FCFCFC;
+@define-color sidebar_backdrop_color #000000;
+@define-color sidebar_border_color #2E303E;
+
+/* Accent and states */
+@define-color accent_bg_color #2A3EB1;
+@define-color accent_fg_color #FCFCFC;
+@define-color accent_color #b8ff3d;
+@define-color success_bg_color #2ECC71;
+@define-color success_fg_color #06060C;
+@define-color success_color #2ECC71;
+@define-color warning_bg_color #FFC107;
+@define-color warning_fg_color #06060C;
+@define-color warning_color #FFC107;
+@define-color error_bg_color #FF6E40;
+@define-color error_fg_color #06060C;
+@define-color error_color #FF6E40;
+@define-color destructive_bg_color #FF6E40;
+@define-color destructive_fg_color #06060C;
+@define-color destructive_color #FF6E40;
+
+/* Thunar side pane: room between rows */
+.sidebar treeview.view {
+  -GtkTreeView-vertical-separator: 4;
+}
+
+/* Thunar only: bigger text than the rest of the GTK apps */
+window.thunar,
+window.thunar * {
+  font-size: 13pt;
+}
+
+/* Thunar file list: room between the icon, the text and the columns */
+.standard-view treeview.view {
+  -GtkTreeView-horizontal-separator: 40;
+  -GtkTreeView-vertical-separator: 4;
+  /* A row is never shorter than this plus half the horizontal separator */
+  -GtkTreeView-expander-size: 10;
+}

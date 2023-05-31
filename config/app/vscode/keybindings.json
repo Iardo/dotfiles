@@ -1,0 +1,461 @@
+[
+  {
+    "command": "-editor.action.addCommentLine",
+    "key": "ctrl+k ctrl+c",
+    "when": "editorTextFocus && !editorReadonly"
+  },
+  {
+    "command": "-editor.action.blockComment",
+    "key": "shift+alt+a",
+    "when": "editorTextFocus && !editorReadonly"
+  },
+  {
+    "command": "-editor.action.defineKeybinding",
+    "key": "ctrl+k ctrl+k",
+    "when": "editorTextFocus && !editorReadonly && editorLangId == 'jsonc'"
+  },
+  {
+    "command": "-editor.action.formatDocument",
+    "key": "shift+alt+f",
+    "when": "editorTextFocus && !editorReadonly"
+  },
+  {
+    "command": "-editor.action.formatSelection",
+    "key": "ctrl+k ctrl+f",
+    "when": "editorHasDocumentSelectionFormattingProvider && editorHasDocumentSelectionFormattingProvider && editorTextFocus && !editorReadonly"
+  },
+  {
+    "command": "-editor.action.removeCommentLine",
+    "key": "ctrl+k ctrl+u",
+    "when": "editorTextFocus && !editorReadonly"
+  },
+  {
+    "command": "-editor.unfoldAll",
+    "key": "ctrl+k ctrl+j",
+    "when": "editorTextFocus"
+  },
+  {
+    "command": "-filesExplorer.findInFolder",
+    "key": "shift+alt+f",
+    "when": "explorerResourceIsFolder && explorerViewletVisible && filesExplorerFocus && !inputFocus && resourceScheme == 'file'"
+  },
+  {
+    "command": "-keybindings.editor.defineKeybinding",
+    "key": "ctrl+k ctrl+k",
+    "when": "inKeybindings && keybindingFocus"
+  },
+  {
+    "command": "-keybindings.editor.defineWhenExpression",
+    "key": "ctrl+k ctrl+e",
+    "when": "inKeybindings && keybindingFocus"
+  },
+  {
+    "command": "-problems.action.showQuickFixes",
+    "key": "ctrl+.",
+    "when": "problemFocus"
+  },
+  {
+    "command": "-settings.action.editFocusedSetting",
+    "key": "ctrl+.",
+    "when": "inSettingsSearch"
+  },
+  {
+    "command": "-workbench.action.closeFolder",
+    "key": "ctrl+k f"
+  },
+  {
+    "command": "-workbench.action.closeUnmodifiedEditors",
+    "key": "ctrl+k u"
+  },
+  {
+    "command": "-workbench.action.editor.changeLanguageMode",
+    "key": "ctrl+k m"
+  },
+  {
+    "command": "-workbench.action.openRecent",
+    "key": "ctrl+r"
+  },
+  {
+    "command": "-workbench.action.openSettings",
+    "key": "ctrl+,"
+  },
+  {
+    "command": "-workbench.action.files.showOpenedFileInNewWindow",
+    "key": "ctrl+k o"
+  },
+  {
+    "command": "-workbench.action.files.openFile",
+    "key": "ctrl+o"
+  },
+  {
+    "command": "-workbench.action.navigateToLastEditLocation",
+    "key": "ctrl+k ctrl+q"
+  },
+  {
+    "command": "-workbench.action.nextEditor",
+    "key": "ctrl+pagedown"
+  },
+  {
+    "command": "-workbench.action.previousEditor",
+    "key": "ctrl+pageup"
+  },
+  {
+    "command": "-workbench.action.openGlobalKeybindings",
+    "key": "ctrl+k ctrl+s"
+  },
+  {
+    "command": "-workbench.action.openPreviousRecentlyUsedEditorInGroup",
+    "key": "ctrl+shift+tab"
+  },
+  {
+    "command": "-workbench.action.tasks.build",
+    "key": "ctrl+shift+b"
+  },
+  {
+    "command": "-workbench.action.terminal.openNativeConsole",
+    "key": "ctrl+shift+c",
+    "when": "!terminalFocus"
+  },
+  {
+    "command": "-workbench.action.quickOpenView",
+    "key": "ctrl+q"
+  },
+  {
+    "command": "-workbench.action.quickOpenNavigateNextInViewPicker",
+    "key": "ctrl+q",
+    "when": "inQuickOpen && inViewsPicker"
+  },
+  {
+    "command": "-workbench.extensions.action.showRecommendedKeymapExtensions",
+    "key": "ctrl+k ctrl+m"
+  },
+  {
+    "command": "-workbench.view.extensions",
+    "key": "ctrl+shift+x"
+  },
+  {
+    "command": "-gitlens.diffWithNext",
+    "key": "alt+.",
+    "when": "editorTextFocus && config.gitlens.keymap == 'alternate' && gitlens:activeFileStatus =~ /tracked/"
+  },
+  {
+    "command": "-gitlens.key..",
+    "key": "alt+.",
+    "when": "gitlens:key:."
+  },
+  {
+    "command": "-mysql.runQuery",
+    "key": "ctrl+alt+e",
+    "when": "editorLangId == 'sql'"
+  },
+  {
+    "command": "-sqlite.runDocumentQuery",
+    "key": "ctrl+shift+q",
+    "when": "editorLangId =~ /(sql|sqlite)/"
+  },
+  {
+    "command": "-todo.archive",
+    "key": "ctrl+shift+a",
+    "when": "editorTextFocus && editorLangId == 'todo'"
+  },
+  {
+    "command": "-todo.toggleBox",
+    "key": "alt+enter",
+    "when": "editorTextFocus && editorLangId == 'todo'"
+  },
+  {
+    "command": "-todo.toggleCancelled",
+    "key": "alt+c",
+    "when": "editorTextFocus && editorLangId == 'todo'"
+  },
+  {
+    "command": "-todo.toggleDone",
+    "key": "alt+d",
+    "when": "editorTextFocus && editorLangId == 'todo'"
+  },
+  {
+    "command": "-todo.toggleStart",
+    "key": "alt+s",
+    "when": "editorTextFocus && editorLangId == 'todo'"
+  },
+  {
+    "command": "-quokka.createJavaScriptFile",
+    "key": "ctrl+k j",
+    "when": "!quokka.isLiveShareClient && !terminalFocus"
+  },
+  {
+    "command": "-quokka.createTypeScriptFile",
+    "key": "ctrl+k t",
+    "when": "!quokka.isLiveShareClient && !terminalFocus"
+  },
+  {
+    "command": "-quokka.installMissingPackageToQuokka",
+    "key": "ctrl+k i",
+    "when": "!quokka.isLiveShareClient && !terminalFocus"
+  },
+  {
+    "command": "-quokka.makeQuokkaFromExistingFile",
+    "key": "ctrl+k q",
+    "when": "!quokka.isLiveShareClient && !terminalFocus"
+  },
+  {
+    "command": "-quokka.showOutput",
+    "key": "ctrl+k l",
+    "when": "!terminalFocus"
+  },
+  {
+    "command": "-quokka.showValue",
+    "key": "ctrl+k v",
+    "when": "!quokka.isLiveShareClient && !terminalFocus"
+  },
+  {
+    "command": "-quokka.stopCurrent",
+    "key": "ctrl+k e",
+    "when": "!quokka.isLiveShareClient && !terminalFocus"
+  },
+  {
+    "command": "editor.action.blockComment",
+    "key": "ctrl+alt+/",
+    "when": "editorTextFocus && !editorReadonly"
+  },
+  {
+    "command": "editor.action.formatSelection",
+    "key": "ctrl+k f",
+    "when": "editorTextFocus && !editorReadonly"
+  },
+  {
+    "command": "editor.action.sortLinesAscending",
+    "key": "ctrl+k ctrl+s"
+  },
+  {
+    "command": "editor.action.transformToLowercase",
+    "key": "ctrl+k m"
+  },
+  {
+    "command": "editor.action.transformToUppercase",
+    "key": "ctrl+k ctrl+m"
+  },
+  {
+    "command": "editor.action.quickFix",
+    "key": "ctrl+'",
+    "when": "editorHasCodeActionsProvider && editorTextFocus && !editorReadonly"
+  },
+  {
+    "command": "problems.action.showQuickFixes",
+    "key": "ctrl+'",
+    "when": "problemFocus"
+  },
+  {
+    "command": "revealFileInOS",
+    "key": "ctrl+o ctrl+e"
+  },
+  {
+    "command": "settings.action.editFocusedSetting",
+    "key": "ctrl+'",
+    "when": "inSettingsSearch"
+  },
+  {
+    "command": "workbench.action.files.openFile",
+    "key": "ctrl+o f"
+  },
+  {
+    "command": "workbench.action.files.openFolder",
+    "key": "ctrl+o ctrl+f"
+  },
+  {
+    "command": "workbench.action.navigateToLastEditLocation",
+    "key": "ctrl+k ctrl+l"
+  },
+  {
+    "command": "workbench.action.nextEditorInGroup",
+    "key": "ctrl+tab"
+  },
+  {
+    "command": "workbench.action.previousEditorInGroup",
+    "key": "ctrl+shift+tab"
+  },
+  {
+    "command": "workbench.action.openGlobalKeybindings",
+    "key": "ctrl+k ctrl+k"
+  },
+  {
+    "command": "workbench.action.openGlobalKeybindingsFile",
+    "key": "ctrl+k k"
+  },
+  {
+    "command": "workbench.action.openSettings",
+    "key": "ctrl+k ctrl+u"
+  },
+  {
+    "command": "workbench.action.openSettingsJson",
+    "key": "ctrl+k u"
+  },
+  {
+    "command": "workbench.action.terminal.openNativeConsole",
+    "key": "ctrl+l ctrl+e",
+    "when": "!terminalFocus"
+  },
+  {
+    "command": "wwm.aligncode",
+    "key": "ctrl+k ctrl+a"
+  },
+  {
+    "command": "cSpell.toggleEnableSpellChecker",
+    "key": "ctrl+k ctrl+c"
+  },
+  {
+    "command": "glo.open",
+    "key": "ctrl+k ctrl+g"
+  },
+  {
+    "command": "godot.openWithEditor",
+    "key": "ctrl+l g"
+  },
+  {
+    "command": "godot.runWorkspace",
+    "key": "ctrl+l ctrl+g"
+  },
+  {
+    "command": "eslint.executeAutofix",
+    "key": "ctrl+k ctrl+f"
+  },
+  {
+    "command": "extension.jumpy-line",
+    "key": "ctrl+j ctrl+l"
+  },
+  {
+    "command": "extension.jumpy-word",
+    "key": "ctrl+j ctrl+k"
+  },
+  {
+    "command": "extension.jumpy-exit",
+    "key": "ctrl+j ctrl+j"
+  },
+  {
+    "command": "nativescript.runAndroid",
+    "key": "ctrl+l ctrl+a"
+  },
+  {
+    "command": "nativescript.runIos",
+    "key": "ctrl+l ctrl+i"
+  },
+  {
+    "command": "npm-script.run",
+    "key": "ctrl+l ctrl+n"
+  },
+  {
+    "command": "npm-script.rerun-last-script",
+    "key": "ctrl+l n"
+  },
+  {
+    "command": "npm-script.test",
+    "key": "ctrl+l ctrl+t"
+  },
+  {
+    "command": "sortJSON.sortJSON",
+    "key": "ctrl+k ctrl+j"
+  },
+  {
+    "command": "sortJSON.sortJSONReverse",
+    "key": "ctrl+k j"
+  },
+  {
+    "command": "todo.archive",
+    "key": "ctrl+i ctrl+a",
+    "when": "editorTextFocus && editorLangId == 'todo'"
+  },
+  {
+    "command": "todo.toggleCancelled",
+    "key": "ctrl+i ctrl+c",
+    "when": "editorTextFocus && editorLangId == 'todo'"
+  },
+  {
+    "command": "todo.toggleDone",
+    "key": "ctrl+i ctrl+d",
+    "when": "editorTextFocus && editorLangId == 'todo'"
+  },
+  {
+    "command": "todo.toggleStart",
+    "key": "ctrl+i ctrl+s",
+    "when": "editorTextFocus && editorLangId == 'todo'"
+  },
+  {
+    "command": "quokka.makeQuokkaFromExistingFile",
+    "key": "ctrl+q ctrl+q",
+    "when": "!quokka.isLiveShareClient && !terminalFocus"
+  },
+  {
+    "command": "quokka.showOutput",
+    "key": "ctrl+q ctrl+o",
+    "when": "!terminalFocus"
+  },
+  {
+    "command": "quokka.showValue",
+    "key": "ctrl+q ctrl+v",
+    "when": "!quokka.isLiveShareClient && !terminalFocus"
+  },
+  {
+    "command": "quokka.stopCurrent",
+    "key": "ctrl+q ctrl+e",
+    "when": "!quokka.isLiveShareClient && !terminalFocus"
+  },
+  {
+    "command": "quokka.stopAll",
+    "key": "ctrl+q e"
+  },
+  {
+    "key": "f12 left",
+    "command": "workbench.action.navigateBack"
+  },
+  {
+    "key": "alt+left",
+    "command": "-workbench.action.navigateBack"
+  },
+  {
+    "key": "f12 f12",
+    "command": "editor.action.revealDefinition",
+    "when": "editorHasDefinitionProvider && editorTextFocus && !isInEmbeddedEditor"
+  },
+  {
+    "key": "f12",
+    "command": "-editor.action.revealDefinition",
+    "when": "editorHasDefinitionProvider && editorTextFocus && !isInEmbeddedEditor"
+  },
+  {
+    "key": "f8",
+    "command": "-PowerShell.RunSelection",
+    "when": "editorTextFocus && editorLangId == 'powershell'"
+  },
+  {
+    "key": "f8",
+    "command": "-editor.action.marker.nextInFiles",
+    "when": "editorFocus"
+  },
+  {
+    "key": "f8",
+    "command": "workbench.action.tasks.runTask"
+  },
+  {
+    "key": "f9",
+    "command": "-editor.debug.action.toggleBreakpoint",
+    "when": "debuggersAvailable && editorTextFocus"
+  },
+  {
+    "key": "f9",
+    "command": "workbench.action.debug.selectandstart"
+  },
+  {
+    "key": "ctrl+\\",
+    "command": "-workbench.action.splitEditor"
+  },
+  {
+    "key": "ctrl+\\",
+    "command": "workbench.action.terminal.toggleTerminal",
+    "when": "terminal.active"
+  },
+  {
+    "key": "ctrl+`",
+    "command": "-workbench.action.terminal.toggleTerminal",
+    "when": "terminal.active"
+  }
+]

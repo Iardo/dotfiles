@@ -1,0 +1,4 @@
+download:
+  url: https://github.com/tomwright/dasel/releases/download/{version}/dasel_linux_amd64
+  version: "v3.11.2"
+  dest: ~/.local/bin/dasel

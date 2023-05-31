@@ -1,0 +1,5 @@
+download:
+  url: https://github.com/chmln/sd/releases/download/{version}/sd-{version}-x86_64-unknown-linux-gnu.tar.gz
+  version: "v1.1.0"
+  dest: ~/.local/bin/sd
+  extract: sd-{version}-x86_64-unknown-linux-gnu/sd

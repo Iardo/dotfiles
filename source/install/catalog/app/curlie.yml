@@ -1,0 +1,5 @@
+download:
+  url: https://github.com/rs/curlie/releases/download/v{version}/curlie_{version}_linux_amd64.tar.gz
+  version: "1.8.2"
+  dest: ~/.local/bin/curlie
+  extract: curlie

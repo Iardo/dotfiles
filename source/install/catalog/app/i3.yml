@@ -1,0 +1,11 @@
+package:
+  fedora: i3
+
+links:
+  config: ~/.config/i3/config
+  i3-groups.py: ~/.config/i3/i3-groups.py
+  i3-notifications.sh: ~/.config/i3/i3-notifications.sh
+  i3-quake.sh: ~/.config/i3/i3-quake.sh
+  i3-quicklook.py: ~/.config/i3/i3-quicklook.py
+
+requires: [app/feh, app/xorg]

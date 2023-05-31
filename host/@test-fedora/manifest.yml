@@ -1,0 +1,45 @@
+# One case of each kind of thing the installer does, tried in a virtual machine, so the run stays short.
+machine_label: test-fedora
+machine_name: test-fedora
+platform: gnu
+distribution: fedora
+shell: zsh
+
+apps:
+  - await
+  - docker
+  - ffmpeg
+  - git
+  - lf
+  - nothing-less
+  - npm
+  - parcellite
+  - shellspec
+  - ssh-agent
+  - terminus
+  - upterm
+  - zsh
+
+hw:
+  - wireless-regdb
+
+sys:
+  - cryptsetup
+
+dev:
+  - lua
+  - rust
+
+npm:
+  - serve
+
+etc:
+  - src: config/etc/vconsole.iardo-desktop-game.conf
+    dest: /etc/vconsole.conf
+    on_change: vconsole
+  - src: static/font/zap-vga32-ext.psf
+    dest: /usr/lib/kbd/consolefonts/zap-vga32-ext.psf
+    on_change: vconsole
+
+hooks:
+  vconsole: systemctl restart systemd-vconsole-setup.service

@@ -1,0 +1,20 @@
+[Default Applications]
+application/vnd.ms-publisher=org.lite_xl.lite_xl.desktop
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=onlyoffice-desktopeditors.desktop
+text/html=google-chrome.desktop
+x-scheme-handler/about=google-chrome.desktop
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+x-scheme-handler/http=google-chrome.desktop
+x-scheme-handler/https=google-chrome.desktop
+x-scheme-handler/unknown=google-chrome.desktop
+x-scheme-handler/bruno=bruno.desktop
+text/markdown=org.lite_xl.lite_xl.desktop
+application/pdf=org.pwmt.zathura-pdf-mupdf.desktop
+
+[Added Associations]
+application/vnd.ms-publisher=org.lite_xl.lite_xl.desktop;
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=onlyoffice-desktopeditors.desktop;
+text/plain=org.lite_xl.lite_xl.desktop;
+application/pdf=onlyoffice-desktopeditors.desktop;org.pwmt.zathura-pdf-mupdf.desktop;
+image/jpeg=mpv.desktop;imv-dir.desktop;imv.desktop;
+text/markdown=org.pwmt.zathura-pdf-mupdf.desktop;org.pwmt.zathura.desktop;org.lite_xl.lite_xl.desktop;

@@ -1,0 +1,5 @@
+package:
+  fedora: nodejs22-npm
+
+links:
+  .npmrc: ~/.npmrc

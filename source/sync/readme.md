@@ -1,0 +1,42 @@
+# Sync
+
+Links a folder synced with the VPS into every project under `~/works`, at the same path the project has there, Mutagen does the mirroring, see `docs/mutagen.md`.
+Each kind of folder is a profile, and every profile has its own synced folder and its own links.
+
+| Profile | Synced folder   | Projects                             | Links in the project                                            |
+| ------- | --------------- | ------------------------------------ | --------------------------------------------------------------- |
+| `bruno` | `~/bruno-sync`  | only the ones with a folder in it    | `.bruno-sync`                                                   |
+| `specs` | `~/specs-sync`  | every project                        | `.llms/plans`, `.llms/specs`, `.llms/temps`, `.llms/env.md` and `.llms/mem.md` |
+
+## Commands
+
+- `./main.py <profile> plan`: shows what is missing, and exits with 1 when something is.
+- `./main.py <profile> apply`: does it, prints `done -> <path>` for each change it made and exits with 1 only when conflicts are left.
+
+The shell functions `specs-sync` and `bruno-sync` run these with their profile.
+
+## What it does for each project
+
+A project is a folder under `~/works` that holds a `.git`, folders such as `node_modules` and `vendor` are not searched.
+
+- The `bruno` profile never creates anything in the synced folder, a project is part of it when you made its folder in `~/bruno-sync/<path>`.
+- The `specs` profile creates `plans`, `specs/todo`, `specs/done` and `temps` in `~/specs-sync`, following the layout of the spec driven development rules.
+- It creates the folder that holds a link, like `.llms`, when it is missing.
+- A link that is optional, like `.llms/env.md` or `.llms/mem.md`, is made only when its file exists in the synced folder, you place it there.
+
+When the link is already a real folder, its files are moved into the synced folder first, merging the folders both sides have, and then it is replaced by the link.
+A file that already exists on both sides is a conflict, and nothing of that link is touched.
+A link that points somewhere else is a conflict too.
+
+## Skipped
+
+The projects in `skipped` of a profile, in `engine/globals/config.py`, are left out, the `specs` ones hold their own `.llms` in git.
+The `specs` profile also leaves out the projects with `--temp` in the name of their folder, from `skipped_names`.
+Everything under a folder named `_` is ignored too.
+
+## Layout
+
+- `engine/globals`: the profiles and the paths.
+- `engine/sync`: finding the projects and planning the changes.
+- `main.py`: the entry point.
+- `test`: unit tests, run them with `./tests.py`.

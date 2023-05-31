@@ -1,0 +1,21 @@
+# The same as the desktop, but this machine has no NVIDIA card, an Intel GPU and an Intel CPU.
+extends: iardo-desktop-game-gnu
+machine_label: iardo-elitedesk
+machine_name: iardo-elitedesk
+
+exclude:
+  hw: [amd-gpu-firmware, amd-ucode-firmware, nvidia, nvidia-gpu-firmware, xorg-x11-drv-nvidia]
+  dev: [cuda]
+  ignore: ["kmod-nvidia-*"]
+  etc: [dracut.conf.d, smartmontools, /usr/lib/kbd/consolefonts/zap-vga32-ext.psf]
+
+# The screen is 1080p and as big as the 4K one of the desktop, so what is sized in pixels is half.
+etc:
+  - src: config/etc/i3-bar.iardo-elitedesk.conf
+    dest: /etc/i3-bar.conf
+  - src: config/etc/vconsole.iardo-elitedesk.conf
+    dest: /etc/vconsole.conf
+    on_change: vconsole
+  - src: static/font/zap-vga16-ext.psf
+    dest: /usr/lib/kbd/consolefonts/zap-vga16-ext.psf
+    on_change: vconsole

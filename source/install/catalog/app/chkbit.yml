@@ -1,0 +1,5 @@
+download:
+  url: https://github.com/laktak/chkbit/releases/download/{version}/chkbit-linux-amd64.tar.gz
+  version: "v6.6.0"
+  dest: ~/.local/bin/chkbit
+  extract: chkbit

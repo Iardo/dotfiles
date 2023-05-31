@@ -1,0 +1,12 @@
+[Unit]
+Description=Mutagen daemon
+After=gcr-ssh-agent.socket
+
+[Service]
+Type=simple
+Environment=SSH_AUTH_SOCK=%t/gcr/ssh
+ExecStart=%h/.local/bin/mutagen daemon run
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
